@@ -227,7 +227,7 @@ export default function Home() {
                       <div className="text-sm text-gray-600">{item.calories}</div>
                     </div>
                     <div className="flex items-center justify-between">
-                      <div className="font-semibold">₹{item.price}</div>
+                      <div className="font-semibold">PKR. {item.price}</div>
                       <Button size="sm" className="bg-[#4ADE80] hover:bg-[#22c55e] h-8 w-8 p-0">
                         +
                       </Button>
@@ -317,7 +317,7 @@ export default function Home() {
             ].map((plan, index) => (
               <div key={index} className="bg-white rounded-lg p-8 shadow-lg transform transition-all duration-300 hover:scale-105">
                 <h3 className="text-2xl font-bold mb-4">{plan.title}</h3>
-                <p className="text-3xl font-bold mb-6">₹{plan.price}</p>
+                <p className="text-3xl font-bold mb-6">PKR. {plan.price}</p>
                 <ul className="space-y-3 mb-8">
                   {plan.features.map((feature, i) => (
                     <li key={i} className="flex items-center">
@@ -354,8 +354,8 @@ export default function Home() {
                   </div>
                 </div>
                 <p className="text-gray-600">
-                  "The food quality and service were exceptional. Everything was perfectly prepared
-                  and the staff was professional and attentive."
+                  &quot;The food quality and service were exceptional. Everything was perfectly prepared
+                  and the staff was professional and attentive.&quot;
                 </p>
               </div>
             ))}
