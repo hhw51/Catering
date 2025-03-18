@@ -6,20 +6,36 @@ import { Toaster } from '@/components/ui/toaster';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Fresh Catering Service | Hot & Fresh Food Delivery',
-  description: 'Premium catering service delivering hot and fresh food for all your events. Professional catering with a focus on quality and taste.',
-  keywords: 'catering, food delivery, event catering, fresh food, hot food delivery, professional catering service',
+  title: "Fozia's Kitchen | Fresh Catering Service | Hot & Fresh Food Delivery",
+  description: "Fozia's Kitchen offers premium catering service delivering hot and fresh food for all your events. Professional catering with a focus on quality and taste.",
+  keywords: 'catering, food delivery, event catering, fresh food, hot food delivery, professional catering service, Fozia\'s Kitchen',
   openGraph: {
-    title: 'Fresh Catering Service | Hot & Fresh Food Delivery',
-    description: 'Premium catering service delivering hot and fresh food for all your events.',
+    title: "Fozia's Kitchen | Fresh Catering Service | Hot & Fresh Food Delivery",
+    description: "Fozia's Kitchen offers premium catering service delivering hot and fresh food for all your events.",
     type: 'website',
     locale: 'en_US',
-    url: 'https://freshcatering.com',
+    url: 'https://foziaskitchen.com',
+    images: [
+      {
+        url: 'https://foziaskitchen.com/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Fozia\'s Kitchen - Hot & Fresh Food Delivery'
+      }
+    ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Fresh Catering Service | Hot & Fresh Food Delivery',
-    description: 'Premium catering service delivering hot and fresh food for all your events.',
+    title: "Fozia's Kitchen | Fresh Catering Service | Hot & Fresh Food Delivery",
+    description: "Fozia's Kitchen offers premium catering service delivering hot and fresh food for all your events.",
+    images: [
+      {
+        url: 'https://foziaskitchen.com/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Fozia\'s Kitchen - Hot & Fresh Food Delivery'
+      }
+    ]
   },
 };
 
@@ -30,6 +46,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
+      <head>
+        <link rel="icon" href="/favicon.ico" />
+      </head>
       <body className={inter.className}>
         {children}
         <Toaster />

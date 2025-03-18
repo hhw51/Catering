@@ -3,9 +3,12 @@
 @tailwind utilities;
 
 :root {
+  --primary-color: #9b1c31; /* Reddish color from the logo */
+  --secondary-color: #4ade80; /* Green for accent */
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 214, 219, 220;
   --background-end-rgb: 255, 255, 255;
+  --rose-gold: #b76e79; 
 }
 
 @media (prefers-color-scheme: dark) {
@@ -18,7 +21,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: var(--rose-gold); 
     --foreground: 0 0% 3.9%;
     --card: 0 0% 100%;
     --card-foreground: 0 0% 3.9%;
@@ -79,6 +82,19 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* 
+  button {
+    @apply bg-primary text-white hover:bg-secondary;
+  } */
+
+  .link {
+    color: var(--primary-color);
+    text-decoration: none;
+  }
+  .link:hover {
+    color: var(--secondary-color);
   }
 }
 
