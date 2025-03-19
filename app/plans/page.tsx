@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 
-export const Plans = () => {
+const Plans = () => {
     return (
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4 text-center">
@@ -26,4 +26,4 @@ export const Plans = () => {
       </section>
     );
   };
-  
+  export default Plans;
