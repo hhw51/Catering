@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
-export const Navbar = () => {
+const Navbar = () => {
   return (
     <nav className="bg-white shadow-md py-4">
       <div className="container mx-auto px-4 flex justify-between items-center">
@@ -33,3 +33,4 @@ export const Navbar = () => {
     </nav>
   );
 };
+export default Navbar;

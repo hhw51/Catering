@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-export const PlanEventSection = () => {
+const PlanEventSection = () => {
   return (
     <section className="py-20">
       <div className="container mx-auto px-4">
@@ -32,3 +32,4 @@ export const PlanEventSection = () => {
     </section>
   );
 };
+export default PlanEventSection;

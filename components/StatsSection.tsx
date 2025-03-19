@@ -1,4 +1,4 @@
-export const StatsSection = () => {
+const StatsSection = () => {
     return (
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
@@ -19,4 +19,4 @@ export const StatsSection = () => {
       </section>
     );
   };
-  
+  export default StatsSection;

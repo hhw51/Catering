@@ -1,6 +1,6 @@
 import { FaFacebook, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 
-export const Footer = () => {
+const Footer = () => {
   return (
     <footer className="bg-[#9b1c31] text-white py-4 mt-auto">
       <div className="container mx-auto flex flex-col sm:flex-row justify-center items-center sm:gap-12 gap-6">
@@ -24,3 +24,4 @@ export const Footer = () => {
     </footer>
   );
 };
+export default Footer;

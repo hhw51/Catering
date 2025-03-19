@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 
-export const PricingSection = () => {
+const PricingSection = () => {
   return (
     <section className="py-20 bg-gray-50">
       <div className="container mx-auto px-4">
@@ -40,3 +40,4 @@ export const PricingSection = () => {
     </section>
   );
 };
+export default PricingSection;

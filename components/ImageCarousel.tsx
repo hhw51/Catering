@@ -1,7 +1,7 @@
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import Image from "next/image";
 
-export const ImageCarousel = () => {
+const ImageCarousel = () => {
   return (
     <Carousel opts={{ align: "center", loop: true }} className="w-full max-w-5xl mx-auto mt-16">
       <CarouselContent>
@@ -20,3 +20,4 @@ export const ImageCarousel = () => {
     </Carousel>
   );
 };
+export default ImageCarousel;

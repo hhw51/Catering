@@ -1,4 +1,4 @@
-export const Services = () => {
+const Services = () => {
     return (
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4 text-center">
@@ -20,4 +20,4 @@ export const Services = () => {
       </section>
     );
   };
-  
+  export default  Services  

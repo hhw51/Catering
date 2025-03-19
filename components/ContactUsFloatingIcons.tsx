@@ -1,6 +1,6 @@
 import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 
-export const ContactUsFloatingIcons = () => {
+ const ContactUsFloatingIcons = () => {
   return (
     <div className="fixed right-6 flex flex-col gap-4">
       <a href="https://wa.me/yourwhatsappnumber" target="_blank" className="bg-[#25D366] p-3 rounded-full shadow-lg">
@@ -12,3 +12,4 @@ export const ContactUsFloatingIcons = () => {
     </div>
   );
 };
+export default  ContactUsFloatingIcons; 

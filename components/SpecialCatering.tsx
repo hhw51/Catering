@@ -3,7 +3,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import Image from "next/image";
 import { Star } from "lucide-react";
 
-export const SpecialCatering = () => {
+const SpecialCatering = () => {
   return (
     <section className="py-20">
       <div className="container mx-auto px-4">
@@ -52,3 +52,4 @@ export const SpecialCatering = () => {
     </section>
   );
 };
+export default SpecialCatering;

@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 
-export const HeroSection = () => {
+const HeroSection = () => {
   return (
     <section className="pt-32 pb-16 bg-white">
       <div className="container mx-auto px-4">
@@ -44,3 +44,4 @@ export const HeroSection = () => {
     </section>
   );
 };
+export  default HeroSection;

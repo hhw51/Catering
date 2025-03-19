@@ -1,6 +1,6 @@
 import { Star } from "lucide-react";
 
-export const Testimonials = () => {
+const Testimonials = () => {
   return (
     <section className="py-20 bg-[#f9f4f4]">
       <div className="container mx-auto px-4 text-center">
@@ -32,3 +32,4 @@ export const Testimonials = () => {
     </section>
   );
 };
+export default Testimonials;
