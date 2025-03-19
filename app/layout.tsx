@@ -53,14 +53,15 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body className={inter.className}>
-      <Navbar/>
-        {children}
+        <Navbar />
+        <main className="flex-grow">
+          {children}
+        </main>
         <Toaster />
         <div className="fixed bottom-1/3 md:bottom-1/4 left-1">
           <ContactUsFloatingIcons />
         </div>
-      <Footer />
-
+        <Footer />
       </body>
     </html>
   );

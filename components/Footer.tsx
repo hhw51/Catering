@@ -2,8 +2,8 @@ import { FaFacebook, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#9b1c31] text-white py-4 mt-auto">
-      <div className="container mx-auto flex flex-col sm:flex-row justify-center items-center sm:gap-12 gap-6">
+    <footer className="bg-[#9b1c31] text-white py-4">
+      <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center sm:gap-12 gap-6">
         {/* Social Media Icons */}
         <div className="flex gap-6 sm:gap-12">
           <a href="https://www.instagram.com/foziaskitchen2022" target="_blank" rel="noopener noreferrer">
@@ -24,4 +24,5 @@ const Footer = () => {
     </footer>
   );
 };
+
 export default Footer;
