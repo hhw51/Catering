@@ -56,7 +56,7 @@ export default function RootLayout({
       <Navbar/>
         {children}
         <Toaster />
-        <div className="fixed bottom-1/4 left-1">
+        <div className="fixed bottom-1/3 md:bottom-1/4 left-1">
           <ContactUsFloatingIcons />
         </div>
       <Footer />
