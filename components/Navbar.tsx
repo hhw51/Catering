@@ -196,13 +196,6 @@ const Navbar = () => {
                 >
                   Rate your Experience
                 </Link>
-                <Link
-                  href="/contact"
-                  className="block py-2 hover:text-[#9b1c31]"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Contact Us
-                </Link>
               </div>
             )}
           </div>
