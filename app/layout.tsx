@@ -2,6 +2,9 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { Toaster } from '@/components/ui/toaster';
+import { ContactUsFloatingIcons } from '@/components/ContactUsFloatingIcons';
+import { Footer } from '@/components/Footer';
+import { Navbar } from "@/components/Navbar";
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -50,8 +53,14 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body className={inter.className}>
+      <Navbar/>
         {children}
         <Toaster />
+        <div className="fixed bottom-1/4 left-1">
+          <ContactUsFloatingIcons />
+        </div>
+      <Footer />
+
       </body>
     </html>
   );
