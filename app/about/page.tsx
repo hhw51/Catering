@@ -9,7 +9,7 @@ const AboutUs = () => {
     <>
 
       <main id="main-content" className="py-12 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl lg:mt-32 mt-16 mx-auto px-6">
           <div className="lg:flex lg:space-x-8">
 
               <div className="bg-white p-6 rounded-lg shadow-lg">
@@ -17,7 +17,7 @@ const AboutUs = () => {
                 <div className="mb-6">
                   <Image
                     alt="About Us"
-                    src="/about-image.jpg"
+                    src="/logo.jpg"
                     width={300}
                     height={175}
                     className="rounded-lg shadow-md mb-4"

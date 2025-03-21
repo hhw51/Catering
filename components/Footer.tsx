@@ -9,10 +9,10 @@ const Footer = () => {
           <a href="https://www.instagram.com/foziaskitchen2022" target="_blank" rel="noopener noreferrer">
             <FaInstagram className="w-8 h-8 text-white" />
           </a>
-          <a href="https://www.facebook.com/foziaskitchen" target="_blank" rel="noopener noreferrer">
+          <a href="https://www.facebook.com/profile.php?id=100085081560669" target="_blank" rel="noopener noreferrer">
             <FaFacebook className="w-8 h-8 text-white" />
           </a>
-          <a href="https://wa.me/yourwhatsappnumber" target="_blank" rel="noopener noreferrer">
+          <a href="https://wa.me/+9232104755973" target="_blank" rel="noopener noreferrer">
             <FaWhatsapp className="w-8 h-8 text-white" />
           </a>
         </div>
