@@ -15,10 +15,10 @@ const SpecialCatering = () => {
         </div>
         <Carousel opts={{ align: "start", loop: true }} className="w-full relative">
           <CarouselContent className="-ml-4">
-            {[ 
-              { name: "Bhuna Khichuri and Thai Chicken", price: "250", rating: "4.8", calories: "150 Kcal", image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c" },
-              { name: "Bhuna Khichuri and Thai Chicken", price: "250", rating: "4.8", calories: "150 Kcal", image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288" },
-              { name: "Bhuna Khichuri and Thai Chicken", price: "250", rating: "4.8", calories: "150 Kcal", image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601" }
+            {[  
+              { name: "Chicken Biryani" , rating: "4.8", calories: "150 Kcal", image: "/biryani.jpeg" },
+              { name: "Gol Gappay" , rating: "4.8", calories: "150 Kcal", image: "/gol.jpeg" },
+              { name: "Chicken Samosa" , rating: "4.8", calories: "150 Kcal", image: "/samos.jpeg" },
             ].map((item, index) => (
               <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/5 transition-all duration-300 hover:scale-105">
                 <div className="bg-white rounded-3xl p-4 shadow-sm">
@@ -32,12 +32,6 @@ const SpecialCatering = () => {
                       <span className="text-sm">{item.rating}</span>
                     </div>
                     <div className="text-sm text-gray-600">{item.calories}</div>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="font-semibold">PKR. {item.price}</div>
-                    <Button size="sm" className="bg-[#9b1c31] hover:bg-[#7a1e2e] text-white h-8 w-8 p-0 transition-all duration-300">
-                      +
-                    </Button>
                   </div>
                 </div>
               </CarouselItem>

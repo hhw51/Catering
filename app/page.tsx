@@ -12,9 +12,9 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       <HeroSection />
-      <ImageCarousel />
-      <HowItWorks />
+      {/* <ImageCarousel /> */}
       <SpecialCatering />
+      <HowItWorks />
       <StatsSection />
       <PlanEventSection />
       <PricingSection />
