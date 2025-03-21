@@ -62,7 +62,7 @@ const Navbar = () => {
             <img
               src="/logo.jpg"
               alt="Logo"
-              className={`transition-all duration-300 ${scrolling ? "w-12 h-12" : "w-16 h-16"}`}
+              className={`transition-all duration-300 ${scrolling ? "w-16 h-16" : "w-16 h-16"}`}
             />
 
             {/* Brand Name */}

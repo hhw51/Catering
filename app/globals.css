@@ -124,3 +124,34 @@ body {
 main {
   flex: 1;
 }
+/* Add this in your global styles or in the component's scoped CSS */
+/* Add this to your globals.css */
+
+@keyframes auto-slide {
+  0% {
+    transform: translateX(0%);
+  }
+  25% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(-200%);
+  }
+  75% {
+    transform: translateX(-300%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.carousel-content {
+  display: flex;
+  transition: transform 1s ease-in-out;
+  animation: auto-slide 12s infinite; /* Adjust timing here */
+}
+
+.carousel-item {
+  flex: 0 0 100%;
+  transition: transform 0.5s ease-in-out;
+}
