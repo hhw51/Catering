@@ -1,31 +1,31 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { useState, useEffect, useRef } from "react"
-import { ChevronDown, ChevronUp, Menu, X } from "lucide-react"
+import Link from "next/link";
+import { useState, useEffect, useRef } from "react";
+import { ChevronDown, ChevronUp, Menu, X } from "lucide-react";
 
 const Navbar = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [isMobileDropdownOpen1, setIsMobileDropdownOpen1] = useState(false)
-  const [isMobileDropdownOpen2, setIsMobileDropdownOpen2] = useState(false)
-  const menuRef = useRef<HTMLDivElement | null>(null)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileDropdownOpen1, setIsMobileDropdownOpen1] = useState(false);
+  const [isMobileDropdownOpen2, setIsMobileDropdownOpen2] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
 
-  const [scrolling, setScrolling] = useState(false)
+  const [scrolling, setScrolling] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 50) {
-        setScrolling(true)
+        setScrolling(true);
       } else {
-        setScrolling(false)
+        setScrolling(false);
       }
-    }
+    };
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll);
     return () => {
-      window.removeEventListener("scroll", handleScroll)
-    }
-  }, [])
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -34,15 +34,24 @@ const Navbar = () => {
         !menuRef.current.contains(event.target as Node) &&
         !(event.target as Element).closest('button[aria-label="Toggle mobile menu"]')
       ) {
-        setIsMobileMenuOpen(false)
+        setIsMobileMenuOpen(false);
       }
-    }
+    };
 
-    document.addEventListener("mousedown", handleClickOutside)
+    document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside)
-    }
-  }, [])
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  // Hover event handlers for Services dropdown
+  const handleServicesHover = () => {
+    setIsMobileDropdownOpen1(true);
+  };
+
+  const handleServicesLeave = () => {
+    setIsMobileDropdownOpen1(false);
+  };
 
   return (
     <nav className="bg-white shadow-md py-2 lg:py-4 fixed top-0 left-0 right-0 z-50 w-full">
@@ -78,54 +87,59 @@ const Navbar = () => {
           {/* Navigation Links (Desktop) */}
           <div className={`flex items-center space-x-6 ${scrolling ? "ml-6" : "justify-center w-full"}`}>
             {/* Services with hover dropdown */}
-            <div className="relative group">
+            <div
+              className="relative group"
+              onMouseEnter={handleServicesHover}
+              onMouseLeave={handleServicesLeave}
+            >
               <Link href="/services" className="hover:text-[#9b1c31] focus:outline-none">
                 Services
               </Link>
-              <div className="absolute left-0 mt-2 w-48 bg-white shadow-lg rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-in-out z-50">
-              <Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
-  Corporate Delivery
-</Link>
+              {isMobileDropdownOpen1 && (
+                <div className="absolute left-0 mt-2 w-48 bg-white shadow-lg rounded-lg z-50">
+                  <Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
+                    Corporate Delivery
+                  </Link>
 
-<Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
-  Breakfast Catering
-</Link>
+                  <Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
+                    Breakfast Catering
+                  </Link>
 
-<Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
-  Corporate Events
-</Link>
+                  <Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
+                    Corporate Events
+                  </Link>
 
-<Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
-  Graduation & Communion Catering
-</Link>
+                  <Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
+                    Graduation & Communion Catering
+                  </Link>
 
-<Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
-  Picnics & Outdoor Events
-</Link>
+                  <Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
+                    Picnics & Outdoor Events
+                  </Link>
 
-<Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
-  Seasonal & Company Wide Events
-</Link>
+                  <Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
+                    Seasonal & Company Wide Events
+                  </Link>
 
-<Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
-  Special Events (Upscale)
-</Link>
+                  <Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
+                    Special Events (Upscale)
+                  </Link>
 
-<Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
-  Parties at Home (Social Events)
-</Link>
+                  <Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
+                    Parties at Home (Social Events)
+                  </Link>
 
-<Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
-  Holiday Catering & Events
-</Link>
+                  <Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
+                    Holiday Catering & Events
+                  </Link>
 
-<Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
-  Thanksgiving Catering
-</Link>
-
-                
-              </div>
+                  <Link href="/services" className="block px-4 py-2 hover:bg-gray-100">
+                    Thanksgiving Catering
+                  </Link>
+                </div>
+              )}
             </div>
+
             <div className="relative group">
               <Link href="/reviews" className="hover:text-[#9b1c31] focus:outline-none">
                 Testimonials and Reviews
@@ -176,131 +190,121 @@ const Navbar = () => {
       {/* Mobile Sidebar - Opens from Right */}
       {isMobileMenuOpen && <div className="fixed inset-0 bg-black bg-opacity-50 z-40" aria-hidden="true" />}
 
-<div
-  className={`fixed top-0 right-0 h-full bg-white shadow-lg z-50 transition-transform duration-300 ease-in-out transform ${
-    isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
-  } w-[280px] md:w-[320px]`}
-  ref={menuRef}
->
-  <div className="p-4 border-b">
-    <div className="flex justify-between items-center">
-      <div className="text-xl font-semibold text-[#9b1c31]">Menu</div>
-      <button
-        onClick={() => setIsMobileMenuOpen(false)}
-        className="text-[#9b1c31] focus:outline-none"
-        aria-label="Close mobile menu"
+      <div
+        className={`fixed top-0 right-0 h-full bg-white shadow-lg z-50 transition-transform duration-300 ease-in-out transform ${
+          isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+        } w-[280px] md:w-[320px]`}
+        ref={menuRef}
       >
-        <X className="w-6 h-6" />
-      </button>
-    </div>
-  </div>
+        <div className="p-4 border-b">
+          <div className="flex justify-between items-center">
+            <div className="text-xl font-semibold text-[#9b1c31]">Menu</div>
+            <button
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="text-[#9b1c31] focus:outline-none"
+              aria-label="Close mobile menu"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+        </div>
 
-  <div className="flex flex-col p-4 space-y-4 overflow-y-auto" style={{ maxHeight: '80vh' }}>
-    {/* Sidebar Content */}
-    <Link href="/" className="py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-      Home
-    </Link>
+        <div className="flex flex-col p-4 space-y-4 overflow-y-auto" style={{ maxHeight: "80vh" }}>
+          {/* Sidebar Content */}
+          <Link href="/" className="py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+            Home
+          </Link>
 
-    <div className="py-2">
-      <div className="flex items-center justify-between">
-        <Link href="/services" onClick={() => setIsMobileMenuOpen(false)} className="mr-2">
-          Services
-        </Link>
+          <div className="py-2">
+            <div className="flex items-center justify-between">
+              <Link href="/services" onClick={() => setIsMobileMenuOpen(false)} className="mr-2">
+                Services
+              </Link>
 
-        <button
-          className="flex items-center w-40 h-10 hover:text-[#9b1c31] focus:outline-none"
-          onClick={() => setIsMobileDropdownOpen1(!isMobileDropdownOpen1)}
-          aria-expanded={isMobileDropdownOpen1}
-        >
-          {isMobileDropdownOpen1 ? (
-            <ChevronUp className="w-4 h-4" />
-          ) : (
-            <ChevronDown className="w-4 h-4" />
-          )}
-        </button>
-      </div>
+              <button
+                className="flex items-center w-40 h-10 hover:text-[#9b1c31] focus:outline-none"
+                onClick={() => setIsMobileDropdownOpen1(!isMobileDropdownOpen1)}
+                aria-expanded={isMobileDropdownOpen1}
+              >
+                {isMobileDropdownOpen1 ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </button>
+            </div>
 
-      {isMobileDropdownOpen1 && (
-        <div className="mt-2 ml-4 space-y-2">
-          <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-            Corporate Delivery
+            {isMobileDropdownOpen1 && (
+              <div className="mt-2 ml-4 space-y-2">
+                <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+                  Corporate Delivery
+                </Link>
+                <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+                  Breakfast Catering
+                </Link>
+                <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+                  Corporate Events
+                </Link>
+                <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+                  Graduation & Communion Catering
+                </Link>
+                <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+                  Picnics & Outdoor Events
+                </Link>
+                <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+                  Seasonal & Company Wide Events
+                </Link>
+                <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+                  Special Events (Upscale)
+                </Link>
+                <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+                  Parties at Home (Social Events)
+                </Link>
+                <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+                  Holiday Catering & Events
+                </Link>
+              </div>
+            )}
+          </div>
+
+          <div className="py-2">
+            <div className="flex items-center justify-between">
+              <Link href="/reviews" onClick={() => setIsMobileMenuOpen(false)} className="mr-2">
+                Testimonials and Reviews
+              </Link>
+
+              <button
+                className="flex items-center w-40 h-10 hover:text-[#9b1c31] focus:outline-none"
+                onClick={() => setIsMobileDropdownOpen2(!isMobileDropdownOpen2)}
+                aria-expanded={isMobileDropdownOpen2}
+              >
+                {isMobileDropdownOpen2 ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </button>
+            </div>
+
+            {isMobileDropdownOpen2 && (
+              <div className="mt-2 ml-4 space-y-2">
+                <Link href="/all_reviews" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+                  The People&apos;s Word
+                </Link>
+                <Link href="/experience" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+                  Rate your Experience
+                </Link>
+              </div>
+            )}
+          </div>
+
+          <Link href="/menu" className="py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+            Menu
           </Link>
-          <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-            Breakfast Catering
+
+          <Link href="/contact" className="py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+            Contact
           </Link>
-          <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-            Corporate Events
-          </Link>
-          <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-            Graduation & Communion Catering
-          </Link>
-          <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-            Picnics & Outdoor Events
-          </Link>
-          <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-            Seasonal & Company Wide Events
-          </Link>
-          <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-            Special Events (Upscale)
-          </Link>
-          <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-            Parties at Home (Social Events)
-          </Link>
-          <Link href="/services" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-            Holiday Catering & Events
+
+          <Link href="/about" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+            About Us
           </Link>
         </div>
-      )}
-    </div>
-
-    <div className="py-2">
-      <div className="flex items-center justify-between">
-        <Link href="/reviews" onClick={() => setIsMobileMenuOpen(false)} className="mr-2">
-          Testimonials and Reviews
-        </Link>
-
-        <button
-          className="flex items-center w-40 h-10 hover:text-[#9b1c31] focus:outline-none"
-          onClick={() => setIsMobileDropdownOpen2(!isMobileDropdownOpen2)}
-          aria-expanded={isMobileDropdownOpen2}
-        >
-          {isMobileDropdownOpen2 ? (
-            <ChevronUp className="w-4 h-4" />
-          ) : (
-            <ChevronDown className="w-4 h-4" />
-          )}
-        </button>
       </div>
-
-      {isMobileDropdownOpen2 && (
-        <div className="mt-2 ml-4 space-y-2">
-          <Link href="/all_reviews" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-            The People&apos;s Word
-          </Link>
-          <Link href="/experience" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-            Rate your Experience
-          </Link>
-        </div>
-      )}
-    </div>
-
-    <Link href="/menu" className="py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-      Menu
-    </Link>
-
-    <Link href="/contact" className="py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-      Contact
-    </Link>
-
-    <Link href="/about" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-      About Us
-    </Link>
-  </div>
-</div>
-
     </nav>
-  )
-}
+  );
+};
 
-export default Navbar
-
+export default Navbar;
