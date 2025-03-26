@@ -17,7 +17,7 @@ export default function Home() {
       <HowItWorks />
       <StatsSection />
       <PlanEventSection />
-      <PricingSection />
+      {/* <PricingSection /> */}
       <CustomerThoughts />
       
     </main>
