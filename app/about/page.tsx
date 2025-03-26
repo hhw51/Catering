@@ -1,4 +1,3 @@
-// pages/about.tsx
 import React from "react";
 import Head from "next/head";
 import Image from "next/image";
@@ -7,48 +6,91 @@ import Link from "next/link";
 const AboutUs = () => {
   return (
     <>
+      <Head>
+        <title>About Us | Fozia&apos;s Kitchen</title>
+        <meta
+          name="description"
+          content="Learn more about Fozia's Kitchen, our values, and the team that brings delicious food to your events."
+        />
+      </Head>
 
       <main id="main-content" className="py-12 bg-gray-50">
         <div className="max-w-7xl lg:mt-32 mt-16 mx-auto px-6">
           <div className="lg:flex lg:space-x-8">
 
-              <div className="bg-white p-6 rounded-lg shadow-lg">
-                <h2 className="text-2xl font-bold text-gray-900 mb-4">Our Company</h2>
-                <div className="mb-6">
-                  <Image
-                    alt="About Us"
-                    src="/logo.jpg"
-                    width={300}
-                    height={175}
-                    className="rounded-lg shadow-md mb-4"
-                  />
-                </div>
-                <p className="text-lg text-gray-800 mb-4">
-                  <strong>About Us</strong><br />
-                  Fozia&apos;s Kitchen is a professional full-service catering & event company. We are dedicated to providing innovative, environmentally-friendly, fresh, healthy, and most of all, delicious flavors of the culinary world. With over 75 years of combined kitchen and catering experience, we strive to create memorable events for our clients.
-                </p>
-                <p className="text-lg text-gray-800 mb-4">
-                  We launched our company to bring you the very best in catering services, inspired by the late Executive Chef John Paul, who established a tradition of exceptional meals with great portions and distinguished presentations.
-                </p>
+            {/* About Us Content */}
+            <div className="bg-white p-6 rounded-lg shadow-lg">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Our Company</h2>
+              <div className="mb-6">
+                <Image
+                  alt="About Us"
+                  src="/logo.jpg"
+                  width={300}
+                  height={175}
+                  className="rounded-lg shadow-md mb-4"
+                />
+              </div>
+              <p className="text-lg text-gray-800 mb-4">
+                <strong>About Us</strong><br />
+                Fozia&apos;s Kitchen is a professional full-service catering & event company. We are dedicated to providing innovative, environmentally-friendly, fresh, healthy, and most of all, delicious flavors of the culinary world. With over 75 years of combined kitchen and catering experience, we strive to create memorable events for our clients.
+              </p>
+              <p className="text-lg text-gray-800 mb-4">
+                We launched our company to bring you the very best in catering services, inspired by the late Executive Chef John Paul, who established a tradition of exceptional meals with great portions and distinguished presentations.
+              </p>
 
-                <p className="text-lg text-gray-800 mb-4">
-                  Welcome to Fozia&apos;s Kitchen. Our team of professionals is here to help make your next event a success. Explore more about our company culture, staff, and services through the links provided.
-                </p>
+              <p className="text-lg text-gray-800 mb-4">
+                Welcome to Fozia&apos;s Kitchen. Our team of professionals is here to help make your next event a success. Explore more about our company culture, staff, and services through the links provided.
+              </p>
 
-                <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">Our Core Competency</h3>
-                <p className="text-lg text-gray-800 mb-4">
-                  We consistently provide exceptional service with a distinguished presentation. Our culinary creativity and friendly service ensure that clients keep coming back for more.
-                </p>
+              <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">Our Core Competency</h3>
+              <p className="text-lg text-gray-800 mb-4">
+                We consistently provide exceptional service with a distinguished presentation. Our culinary creativity and friendly service ensure that clients keep coming back for more.
+              </p>
 
-                <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">Event Specialists & Client Services</h3>
-                <p className="text-lg text-gray-800 mb-4">
-                  Our event specialists can assist you with menu development, custom proposals, and cost summaries. If you don’t see what you’re looking for, feel free to reach out, and we will create a tailored plan for your event.
+              <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">Event Specialists & Client Services</h3>
+              <p className="text-lg text-gray-800 mb-4">
+                Our event specialists can assist you with menu development, custom proposals, and cost summaries. If you don’t see what you’re looking for, feel free to reach out, and we will create a tailored plan for your event.
+              </p>
+            </div>
+
+          </div>
+
+          {/* Meet the Team Section */}
+          <div className="mt-16">
+            <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">Meet the Team</h2>
+            
+            {/* Team Image */}
+            <div className="text-center mb-8">
+              <Image
+                alt="Team"
+                src="/meet.jpg" // Replace with actual image path of your team
+                width={600}
+                height={400}
+                className="rounded-lg shadow-md"
+              />
+            </div>
+            
+            {/* Team Member Descriptions */}
+            <div className="lg:flex lg:space-x-8 justify-center">
+              <div className="bg-white p-6 rounded-lg shadow-lg text-center mb-8 lg:mb-0 lg:w-1/3">
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">John Doe</h3>
+                <p className="text-lg text-gray-800">Executive Chef</p>
+                <p className="text-lg text-gray-800 mt-2">
+                  John is the heart of our kitchen, bringing over 20 years of experience in culinary arts to lead our team in creating mouthwatering meals.
+                </p>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg shadow-lg text-center mb-8 lg:mb-0 lg:w-1/3">
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">Jane Smith</h3>
+                <p className="text-lg text-gray-800">Event Coordinator</p>
+                <p className="text-lg text-gray-800 mt-2">
+                  Jane coordinates all our events with precision, ensuring each event runs smoothly, and your experience is seamless and memorable.
                 </p>
               </div>
             </div>
           </div>
+        </div>
       </main>
-
     </>
   );
 };

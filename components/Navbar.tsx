@@ -140,20 +140,10 @@ const Navbar = () => {
               )}
             </div>
 
-            <div className="relative group">
-              <Link href="/reviews" className="hover:text-[#9b1c31] focus:outline-none">
+            <Link href="/reviews" className="hover:text-[#9b1c31] focus:outline-none">
                 Testimonials and Reviews
               </Link>
-              <div className="absolute left-0 mt-2 w-48 bg-white shadow-lg rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-in-out z-50">
-                <Link href="/all_reviews" className="block px-4 py-2 hover:bg-gray-100">
-                  The People&apos;s Word
-                </Link>
-                <Link href="/experience" className="block px-4 py-2 hover:bg-gray-100">
-                  Rate Your Experience
-                </Link>
-              </div>
-            </div>
-
+              
             <Link href="/menu" className="hover:text-[#9b1c31]">
               Menu
             </Link>
@@ -263,32 +253,12 @@ const Navbar = () => {
             )}
           </div>
 
-          <div className="py-2">
-            <div className="flex items-center justify-between">
+          
               <Link href="/reviews" onClick={() => setIsMobileMenuOpen(false)} className="mr-2">
                 Testimonials and Reviews
               </Link>
 
-              <button
-                className="flex items-center w-40 h-10 hover:text-[#9b1c31] focus:outline-none"
-                onClick={() => setIsMobileDropdownOpen2(!isMobileDropdownOpen2)}
-                aria-expanded={isMobileDropdownOpen2}
-              >
-                {isMobileDropdownOpen2 ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-              </button>
-            </div>
-
-            {isMobileDropdownOpen2 && (
-              <div className="mt-2 ml-4 space-y-2">
-                <Link href="/all_reviews" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-                  The People&apos;s Word
-                </Link>
-                <Link href="/experience" className="block py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
-                  Rate your Experience
-                </Link>
-              </div>
-            )}
-          </div>
+              
 
           <Link href="/menu" className="py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
             Menu
