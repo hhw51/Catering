@@ -89,14 +89,26 @@ const Services = () => {
               {/* Video Section */}
               <div className="bg-white p-6 rounded-lg shadow-lg">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">See Our Work</h3>
-                <div className="flex justify-center">
+                <div className="flex flex-wrap justify-center gap-4"> {/* Adjusted layout for responsiveness */}
                   <iframe
-                    width="560"
+                    width="100%"  
                     height="315"
-                    src="https://www.youtube.com/embed/dQw4w9WgXcQ" // Placeholder video link
-                    title="Video Showcase"
+                    src="https://www.youtube.com/embed/jIHAcf8wwI0"
+                    title="YouTube video player"
                     frameBorder="0"
-                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="rounded-lg shadow-md"
+                  ></iframe>
+
+                  {/* Second video */}
+                  <iframe
+                    width="100%"  
+                    height="315"
+                    src="https://www.youtube.com/embed/ebSm80N1Im0"
+                    title="YouTube video player"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                     className="rounded-lg shadow-md"
                   ></iframe>
