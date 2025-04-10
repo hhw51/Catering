@@ -30,17 +30,14 @@ const AboutUs = () => {
                   className="rounded-lg shadow-md mb-4"
                 />
               </div>
-              <p className="text-lg text-gray-800 mb-4">
                 <strong>About Us</strong><br />
-                Fozia&apos;s Kitchen is a professional full-service catering & event company. We are dedicated to providing innovative, environmentally-friendly, fresh, healthy, and most of all, delicious flavors of the culinary world. With over 75 years of combined kitchen and catering experience, we strive to create memorable events for our clients.
-              </p>
               <p className="text-lg text-gray-800 mb-4">
-                We launched our company to bring you the very best in catering services, inspired by the late Executive Chef John Paul, who established a tradition of exceptional meals with great portions and distinguished presentations.
-              </p>
+              Welcome to Fozia's Kitchen, a homegrown business dedicated to bringing you authentic flavors and unforgettable dining experiences. At Fozia's Kitchen, we believe in the power of food to create memories, and that's why we use only the finest quality ingredients and time-honored recipes passed down through generations.               </p>
+              <p className="text-lg text-gray-800 mb-4">
+              Whether you're planning a birthday party, social gathering, corporate lunch, wedding, engagement, or even a funeral, we provide catering services tailored to your event’s needs. From intimate gatherings to grand celebrations, our passion for cooking and commitment to excellence ensures that every dish is a true reflection of love and care.               </p>
 
               <p className="text-lg text-gray-800 mb-4">
-                Welcome to Fozia&apos;s Kitchen. Our team of professionals is here to help make your next event a success. Explore more about our company culture, staff, and services through the links provided.
-              </p>
+              Let us be a part of your special moments and delight your guests with exceptional food that will leave them coming back for more.              </p>
 
               <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">Our Core Competency</h3>
               <p className="text-lg text-gray-800 mb-4">
