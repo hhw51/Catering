@@ -32,9 +32,9 @@ const AboutUs = () => {
               </div>
                 <strong>About Us</strong><br />
               <p className="text-lg text-gray-800 mb-4">
-              Welcome to Fozia's Kitchen, a homegrown business dedicated to bringing you authentic flavors and unforgettable dining experiences. At Fozia's Kitchen, we believe in the power of food to create memories, and that's why we use only the finest quality ingredients and time-honored recipes passed down through generations.               </p>
+              Welcome to Fozia&apos;s Kitchen, a homegrown business dedicated to bringing you authentic flavors and unforgettable dining experiences. At Fozia&apos;s Kitchen, we believe in the power of food to create memories, and that&apos;s why we use only the finest quality ingredients and time-honored recipes passed down through generations.               </p>
               <p className="text-lg text-gray-800 mb-4">
-              Whether you're planning a birthday party, social gathering, corporate lunch, wedding, engagement, or even a funeral, we provide catering services tailored to your event’s needs. From intimate gatherings to grand celebrations, our passion for cooking and commitment to excellence ensures that every dish is a true reflection of love and care.               </p>
+              Whether you&apos;re planning a birthday party, social gathering, corporate lunch, wedding, engagement, or even a funeral, we provide catering services tailored to your event&apos;s needs. From intimate gatherings to grand celebrations, our passion for cooking and commitment to excellence ensures that every dish is a true reflection of love and care.               </p>
 
               <p className="text-lg text-gray-800 mb-4">
               Let us be a part of your special moments and delight your guests with exceptional food that will leave them coming back for more.              </p>
