@@ -1,25 +1,17 @@
-import  Navbar  from "@/components/Navbar";
-import  HeroSection  from "@/components/HeroSection";
-import  ImageCarousel  from "@/components/ImageCarousel";
-import  HowItWorks  from "@/components/HowItWorks";
-import  SpecialCatering  from "@/components/SpecialCatering";
-import  StatsSection  from "@/components/StatsSection";
-import  PlanEventSection  from "@/components/PlanEventSection";
-import  PricingSection  from "@/components/PricingSection";
-import  CustomerThoughts  from "@/components/CustomerThoughts";
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import ServicesSection from "@/components/ServicesSection";
+import CustomerThoughts from "@/components/CustomerThoughts";
+import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-gray-50">
+      <Navbar />
       <HeroSection />
-      {/* <ImageCarousel /> */}
-      <SpecialCatering />
-      <HowItWorks />
-      <StatsSection />
-      <PlanEventSection />
-      {/* <PricingSection /> */}
+      <ServicesSection />
       <CustomerThoughts />
-      
+      <ContactSection />
     </main>
   );
 }
