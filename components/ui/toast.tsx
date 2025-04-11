@@ -32,6 +32,7 @@ const toastVariants = cva(
         default: 'border bg-background text-foreground',
         destructive:
           'destructive group border-destructive bg-destructive text-destructive-foreground',
+        success: 'border bg-green-500 text-white', // Add green background for success variant
       },
     },
     defaultVariants: {
@@ -39,6 +40,7 @@ const toastVariants = cva(
     },
   }
 );
+
 
 const Toast = React.forwardRef<
   React.ElementRef<typeof ToastPrimitives.Root>,
