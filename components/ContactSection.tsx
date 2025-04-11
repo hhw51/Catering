@@ -10,7 +10,7 @@ const ContactSection = () => {
           Ready to take your event to the next level? Our team is here to create an unforgettable culinary experience for your guests.
         </p>
         <Link href="/contact">
-          <Button className="bg-white text-[#9b1c31] hover:bg-[#b02a3b] text-xl px-6 py-3 rounded-full">
+          <Button className="bg-white text-[#9b1c31] hover:bg-[#b02a3b] hover:text-white text-xl px-6 py-3 rounded-full transition duration-300">
             Get in Touch
           </Button>
         </Link>
