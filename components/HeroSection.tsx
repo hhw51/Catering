@@ -3,10 +3,10 @@ import Image from "next/image";
 
 const HeroSection = () => {
   return (
-    <section className="relative bg-cover bg-center h-[70vh] lg:h-[80vh] overflow-hidden" style={{ backgroundImage: "url('/hero-bg.jpg')" }}>
+    <section className=" relative bg-cover bg-center h-[70vh] lg:h-[80vh] overflow-hidden" style={{ backgroundImage: "url('/hero-bg.jpg')" }}>
       <div className="absolute inset-0 bg-black opacity-40"></div>
       <div className="container mx-auto px-4 relative z-10 flex flex-col items-center text-center justify-center h-full">
-        <h1 className="mt-16 text-5xl sm:text-6xl md:text-7xl font-bold text-white mb-4">
+        <h1 className="mt-36 text-5xl sm:text-6xl md:text-7xl font-bold text-white mb-4">
           Welcome to Fozia&apos;s Kitchen
         </h1>
         <h2 className="text-3xl sm:text-4xl font-semibold text-white mb-6">
