@@ -17,11 +17,9 @@ const Services = () => {
       <main id="main-content" className="lg:mt-32 mt-16 py-12 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="lg:flex lg:space-x-8">
-
             {/* Left Side Content */}
             <div className="bg-white p-6 rounded-lg shadow-lg h-fit mb-8 lg:mb-0 lg:w-1/3">
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Our Services</h2>
-              
               <p className="text-lg text-gray-800 mb-4">
                 Fozia&apos;s Kitchen offers a wide range of catering services designed to meet your specific needs. Whether you&apos;re hosting a corporate event, wedding, or social gathering, our team is here to make your occasion memorable with fresh and delicious food.
               </p>
@@ -33,18 +31,18 @@ const Services = () => {
               </p>
             </div>
 
-            {/* Right Side Content (List of Services) */}
+            {/* Right Side Content */}
             <div className="lg:w-2/3 space-y-8">
-              {/* Service 1 */}
+              {/* Meal Delivery */}
               <div className="bg-white p-6 rounded-lg shadow-lg">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Meal Delivery</h3>
-                <div className="flex items-center mb-4">
+                <div className="flex flex-col sm:flex-row items-center gap-4 mb-4">
                   <Image
                     alt="Meal Delivery"
-                    src="/meal.webp" // Placeholder image
+                    src="/meal.webp"
                     width={150}
                     height={100}
-                    className="rounded-lg shadow-md mr-4"
+                    className="rounded-lg shadow-md w-full sm:w-[400px] sm:h-[150px] h-auto object-cover"
                   />
                   <p className="text-lg text-gray-800">
                     Weekly fresh meal deliveries tailored to your needs, with calorie counts. Enjoy nutritious, home-cooked meals delivered straight to your door.
@@ -52,16 +50,16 @@ const Services = () => {
                 </div>
               </div>
 
-              {/* Service 2 */}
+              {/* Event Catering */}
               <div className="bg-white p-6 rounded-lg shadow-lg">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Event Catering</h3>
-                <div className="flex items-center mb-4">
+                <div className="flex flex-col sm:flex-row items-center gap-4 mb-4">
                   <Image
                     alt="Event Catering"
-                    src="/catering.webp" // Placeholder image
+                    src="/catering.webp"
                     width={150}
                     height={100}
-                    className="rounded-lg shadow-md mr-4"
+                    className="rounded-lg shadow-md w-full sm:w-[400px] sm:h-[150px] h-auto object-cover"
                   />
                   <p className="text-lg text-gray-800">
                     Specialized catering services for corporate events, weddings, and parties. Let us take care of the food, so you can focus on enjoying the occasion.
@@ -69,16 +67,16 @@ const Services = () => {
                 </div>
               </div>
 
-              {/* Service 3 */}
+              {/* Customized Menus */}
               <div className="bg-white p-6 rounded-lg shadow-lg">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Customized Menus</h3>
-                <div className="flex items-center mb-4">
+                <div className="flex flex-col sm:flex-row items-center gap-4 mb-4">
                   <Image
                     alt="Customized Menus"
-                    src="/menu.webp" // Placeholder image
+                    src="/menu.webp"
                     width={150}
                     height={100}
-                    className="rounded-lg shadow-md mr-4"
+                    className="rounded-lg shadow-md w-full sm:w-[400px] sm:h-[150px] h-auto object-cover"
                   />
                   <p className="text-lg text-gray-800">
                     Personalized menu creation based on dietary preferences and requirements. We will create a menu that suits your guests&apos; tastes and needs.
@@ -89,9 +87,9 @@ const Services = () => {
               {/* Video Section */}
               <div className="bg-white p-6 rounded-lg shadow-lg">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">See Our Work</h3>
-                <div className="flex flex-wrap justify-center gap-4"> {/* Adjusted layout for responsiveness */}
+                <div className="flex flex-wrap justify-center gap-4">
                   <iframe
-                    width="100%"  
+                    width="100%"
                     height="315"
                     src="https://www.youtube.com/embed/jIHAcf8wwI0"
                     title="YouTube video player"
@@ -101,9 +99,8 @@ const Services = () => {
                     className="rounded-lg shadow-md"
                   ></iframe>
 
-                  {/* Second video */}
                   <iframe
-                    width="100%"  
+                    width="100%"
                     height="315"
                     src="https://www.youtube.com/embed/ebSm80N1Im0"
                     title="YouTube video player"
