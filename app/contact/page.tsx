@@ -134,7 +134,11 @@ const ContactPage = () => {
               onClick={() => copyToClipboard("+447543763836", "Phone")}
               className="ml-1 text-[#9b1c31] hover:text-[#7a1e2e]"
             >
-              📋
+             <img
+                src="https://img.icons8.com/ios/50/000000/copy.png" 
+                alt="Copy Icon" 
+                style={{ width: '20px', height: '20px', verticalAlign: 'middle' }}
+              />
             </button>
           </p>
           <p className="mb-3">
@@ -143,7 +147,11 @@ const ContactPage = () => {
               onClick={() => copyToClipboard("orders@foziaskitchen.com", "Email")}
               className="ml-1 text-[#9b1c31] hover:text-[#7a1e2e]"
             >
-              📋
+             <img
+                src="https://img.icons8.com/ios/50/000000/copy.png" 
+                alt="Copy Icon" 
+                style={{ width: '20px', height: '20px', verticalAlign: 'middle' }}
+              />
             </button>
           </p>
           <p className="mb-3">
@@ -154,7 +162,11 @@ const ContactPage = () => {
               }
               className="ml-1 text-[#9b1c31] hover:text-[#7a1e2e]"
             >
-              📋
+            <img
+                src="https://img.icons8.com/ios/50/000000/copy.png" 
+                alt="Copy Icon" 
+                style={{ width: '20px', height: '20px', verticalAlign: 'middle' }}
+              />
             </button>
           </p>
         </div>
