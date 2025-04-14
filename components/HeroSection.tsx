@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const HeroSection = () => {
   return (
-    <section className="relative bg-cover bg-center h-[70vh] lg:h-[80vh] overflow-hidden" style={{ backgroundImage: "url('/hero-bg.jpg')" }}>
+    <section className="relative bg-cover bg-center h-[70vh] lg:h-[80vh] overflow-hidden" style={{ backgroundImage: "url('/heroo.png')" }}>
       <div className="absolute inset-0 bg-black opacity-40"></div>
       <div className="container mx-auto px-4 relative z-10 flex flex-col items-center text-center justify-center h-full">
         <h1 className="mt-24 text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 leading-tight sm:leading-snug md:leading-normal">
