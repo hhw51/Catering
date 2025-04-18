@@ -6,7 +6,6 @@ const Services = () => {
           <p className="text-lg text-gray-600 mb-12">Discover the wide range of catering services we offer for every occasion.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { title: "Meal Delivery", description: "Weekly fresh meal deliveries tailored to your needs, with calorie counts." },
               { title: "Event Catering", description: "Specialized catering services for corporate events, weddings, and parties." },
               { title: "Customized Menus", description: "Personalized menu creation based on dietary preferences and requirements." },
             ].map((service, index) => (

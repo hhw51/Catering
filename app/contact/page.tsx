@@ -31,15 +31,28 @@ const ContactPage = () => {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-      title: "Success!",
-      description: "Your message has been sent successfully.",
-      variant: "success",
+  
+const handleSubmit = (e: React.FormEvent) => {
+  e.preventDefault();
+
+  // Cast window to any to avoid the TypeScript error
+  if ((window as any).gtag) {
+    (window as any).gtag('event', 'conversion', {
+      send_to: `${process.env.NEXT_PUBLIC_GOOGLE_TRACKING_ID}/conversion_label`, // Accessing the env variable
+      value: 1.0, // You can dynamically adjust this value
+      currency: 'USD', // Update currency if necessary
     });
-    setFormData({ name: "", email: "", subject: "", message: "" });
-  };
+  }
+
+  toast({
+    title: "Success!",
+    description: "Your message has been sent successfully.",
+    variant: "success",
+  });
+  setFormData({ name: "", email: "", subject: "", message: "" });
+};
+
+
 
   return (
     <div className="py-20 bg-gray-100">

@@ -33,22 +33,6 @@ const Services = () => {
 
             {/* Right Side Content */}
             <div className="lg:w-2/3 space-y-8">
-              {/* Meal Delivery */}
-              <div className="bg-white p-6 rounded-lg shadow-lg">
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Meal Delivery</h3>
-                <div className="flex flex-col sm:flex-row items-center gap-4 mb-4">
-                  <Image
-                    alt="Meal Delivery"
-                    src="/meal.webp"
-                    width={150}
-                    height={100}
-                    className="rounded-lg shadow-md w-full sm:w-[400px] sm:h-[150px] h-auto object-cover"
-                  />
-                  <p className="text-lg text-gray-800">
-                    Weekly fresh meal deliveries tailored to your needs, with calorie counts. Enjoy nutritious, home-cooked meals delivered straight to your door.
-                  </p>
-                </div>
-              </div>
 
               {/* Event Catering */}
               <div className="bg-white p-6 rounded-lg shadow-lg">
