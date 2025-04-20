@@ -32,25 +32,39 @@ const ContactPage = () => {
   };
 
   
-const handleSubmit = (e: React.FormEvent) => {
-  e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
 
-  // Cast window to any to avoid the TypeScript error
-  if ((window as any).gtag) {
-    (window as any).gtag('event', 'conversion', {
-      send_to: `${process.env.NEXT_PUBLIC_GOOGLE_TRACKING_ID}/conversion_label`, // Accessing the env variable
-      value: 1.0, // You can dynamically adjust this value
-      currency: 'USD', // Update currency if necessary
-    });
-  }
+    // Call the API to send the form data
+    try {
+      const response = await fetch("/api/send-contact-email", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
-  toast({
-    title: "Success!",
-    description: "Your message has been sent successfully.",
-    variant: "success",
-  });
-  setFormData({ name: "", email: "", subject: "", message: "" });
-};
+      if (!response.ok) {
+        throw new Error("Failed to send message");
+      }
+
+      toast({
+        title: "Success!",
+        description: "Your message has been sent successfully.",
+        variant: "success",
+      });
+
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    } catch (error) {
+      toast({
+        title: "Error!",
+        description: "Failed to send your message, please try again later.",
+        variant: "destructive",
+      });
+    }
+  };
+
 
 
 
