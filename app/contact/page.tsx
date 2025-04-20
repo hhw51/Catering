@@ -34,7 +34,19 @@ const ContactPage = () => {
   
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+  
+    // Define dynamic conversion value (if needed)
+    const dynamicValue = 1.0;  // You can dynamically set this value based on your logic
+  
+    // Trigger the Google Ads Conversion Event on form submission
+    if ((window as any).gtag) {
+      (window as any).gtag('event', 'conversion', {
+        send_to: 'AW-16963721105/jd4MCL7lkrsaEJGv95g_', // Your conversion label (retrieved from Google Ads)
+        value: dynamicValue,  // Conversion value
+        currency: 'GBP',  // Set currency as needed (GBP in this case)
+      });
+    }
+  
     // Call the API to send the form data
     try {
       const response = await fetch("/api/send-contact-email", {
@@ -44,19 +56,22 @@ const ContactPage = () => {
         },
         body: JSON.stringify(formData),
       });
-
+  
       if (!response.ok) {
         throw new Error("Failed to send message");
       }
-
+  
+      // Toast success message
       toast({
         title: "Success!",
         description: "Your message has been sent successfully.",
         variant: "success",
       });
-
+  
+      // Clear the form after successful submission
       setFormData({ name: "", email: "", subject: "", message: "" });
     } catch (error) {
+      // Toast error message if something goes wrong
       toast({
         title: "Error!",
         description: "Failed to send your message, please try again later.",
@@ -64,9 +79,7 @@ const ContactPage = () => {
       });
     }
   };
-
-
-
+  
 
   return (
     <div className="py-20 bg-gray-100">

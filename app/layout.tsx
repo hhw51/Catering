@@ -53,14 +53,14 @@ export default function RootLayout({
         <link rel="icon" href="/logo.jpg" />
         
         {/* Google Ads Global Site Tag (gtag.js) */}
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=YOUR_TRACKING_ID`}></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16963721105"></script>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'YOUR_TRACKING_ID');
+              gtag('config', 'AW-16963721105');
             `,
           }}
         ></script>
