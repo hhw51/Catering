@@ -69,7 +69,7 @@ const Navbar = () => {
           >
             {/* Logo */}
             <img
-              src="/logoo.png"
+              src="/logoo.PNG"
               alt="Logo"
               className={`transition-all duration-300 ${scrolling ? "w-16 h-16" : "w-16 h-16"}`}
             />
@@ -160,7 +160,7 @@ const Navbar = () => {
         <div className="lg:hidden flex justify-between items-center">
           {/* Logo and Text for Mobile */}
           <div className="flex items-center space-x-4">
-            <img src="/logoo.png" alt="Logo" className="w-12 h-12" />
+            <img src="/logoo.PNG" alt="Logo" className="w-12 h-12" />
             <div className="text-xl font-semibold text-[#9b1c31]">
               <Link href="/">Fozia&apos;s Kitchen</Link>
             </div>
