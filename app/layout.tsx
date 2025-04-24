@@ -50,7 +50,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
-        <link rel="icon" href="/logo.jpg" />
+        <link rel="icon" href="/logoo.png" />
         
         {/* Google Ads Global Site Tag (gtag.js) */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16963721105"></script>

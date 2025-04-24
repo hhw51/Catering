@@ -24,7 +24,7 @@ const AboutUs = () => {
               <div className="mb-6">
                 <Image
                   alt="About Us"
-                  src="/logo.jpg"
+                  src="/logoo.png"
                   width={300}
                   height={175}
                   className="rounded-lg shadow-md mb-4"
