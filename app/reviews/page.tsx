@@ -45,7 +45,7 @@ const AllReviews = () => {
 
       <main className="lg:mt-32 mt-16 py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center mb-12 text-[#9b1c31]">
+          <h2 className="text-3xl font-bold text-center mb-12 text-[#C60151]">
             What Our Customers Are Saying
           </h2>
 

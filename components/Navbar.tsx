@@ -76,7 +76,7 @@ const Navbar = () => {
 
             {/* Brand Name */}
             <div
-              className={`font-semibold text-[#9b1c31] transition-all duration-300 ${
+              className={`font-semibold text-[#C60151] transition-all duration-300 ${
                 scrolling ? "text-2xl" : "text-3xl"
               }`}
             >

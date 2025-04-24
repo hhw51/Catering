@@ -98,7 +98,7 @@ const ContactPage = () => {
   return (
     <div className="py-20 bg-gray-100">
       <div className="container mx-auto px-6">
-        <h2 className="lg:mt-24 mt-8 text-4xl font-extrabold text-center text-[#9b1c31] mb-4">Let’s Talk</h2>
+        <h2 className="lg:mt-24 mt-8 text-4xl font-extrabold text-center text-[#C60151] mb-4">Let’s Talk</h2>
         <p className="text-md sm:text-lg text-center text-gray-600 mb-12">
           Reach out with questions, requests or feedback — we’d love to hear from you.
         </p>
@@ -172,7 +172,7 @@ const ContactPage = () => {
             </div>
 
             <div className="text-center">
-              <Button className="bg-[#9b1c31] hover:bg-[#7a1e2e] text-white px-8 py-3 rounded-full transition duration-300">
+              <Button className="bg-[#C60151] hover:bg-[#7a1e2e] text-white px-8 py-3 rounded-full transition duration-300">
                 Send Message
               </Button>
             </div>

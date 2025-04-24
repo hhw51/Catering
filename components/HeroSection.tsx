@@ -27,7 +27,7 @@ const HeroSection = () => {
           </p>
           <Button
             onClick={() => setOpen(true)}
-            className="bg-[#9b1c31] hover:bg-[#7a1e2e] text-white px-8 py-3 mb-8 rounded-full"
+            className="bg-[#C60151] hover:bg-[#7a1e2e] text-white px-8 py-3 mb-8 rounded-full"
           >
             Book Your Event
           </Button>
@@ -47,7 +47,7 @@ const HeroSection = () => {
   </p>
   <div className="flex justify-center gap-4">
     <a
-      href="https://wa.me/+923104755973"
+      href="https://wa.me/+447543763836"
       target="_blank"
       className="flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebc58] text-white font-medium px-5 py-3 rounded-full shadow-lg transition duration-200"
     >

@@ -6,7 +6,7 @@ const CustomerThoughts = () => {
   return (
     <section className="py-20 bg-white">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-12 text-[#9b1c31]">Customer Thoughts</h2>
+        <h2 className="text-3xl font-bold text-center mb-12 text-[#C60151]">Customer Thoughts</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[  
             { name: "Daniela Biro", review: "The food was absolutely delicious, a lot of flavor and clearly made with fresh ingredients. Highly recommend!", rating: 5 },
@@ -28,7 +28,7 @@ const CustomerThoughts = () => {
         </div>
         <div className="text-center mt-8">
           <Link href="/reviews">
-            <Button className="bg-[#9b1c31] text-white hover:bg-[#7a1e2e] px-6 py-3 rounded-full transition duration-300">
+            <Button className="bg-[#C60151] text-white hover:bg-[#7a1e2e] px-6 py-3 rounded-full transition duration-300">
               Read More Reviews
             </Button>
           </Link>

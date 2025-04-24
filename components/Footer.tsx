@@ -2,7 +2,7 @@ import { FaFacebook, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#9b1c31] text-white py-4">
+    <footer className="bg-[#C60151] text-white py-4">
       <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center sm:gap-12 gap-6">
         {/* Social Media Icons */}
         <div className="flex gap-6 sm:gap-12">
@@ -12,7 +12,7 @@ const Footer = () => {
           <a href="https://www.facebook.com/profile.php?id=100085081560669" target="_blank" rel="noopener noreferrer">
             <FaFacebook className="w-8 h-8 text-white" />
           </a>
-          <a href="https://wa.me/+9232104755973" target="_blank" rel="noopener noreferrer">
+          <a href="https://wa.me/+447543763836" target="_blank" rel="noopener noreferrer">
             <FaWhatsapp className="w-8 h-8 text-white" />
           </a>
         </div>

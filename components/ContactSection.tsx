@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const ContactSection = () => {
   return (
-    <section className="py-20 bg-[#9b1c31] text-white text-center">
+    <section className="py-20 bg-[#C60151] text-white text-center">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl font-bold mb-4">Let Us Cater Your Next Event</h2>
         <p className="text-lg mb-6">
