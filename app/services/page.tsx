@@ -9,6 +9,12 @@ type Video = {
   visible: boolean;
   created_at: string;
 };
+function extractYouTubeVideoID(url: string): string | null {
+  const regex =
+    /(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|embed|shorts|watch)(?:\?v=|\/))|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+  const match = url.match(regex);
+  return match ? match[1] : null;
+}
 
 const fetchVideos = async (): Promise<Video[]> => {
   const res = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/api/videos`, {
@@ -98,10 +104,13 @@ const Services = async () => {
                     <p className="text-gray-600">No videos available at the moment.</p>
                   ) : (
                     videos.map(({ id, youtube_url }) => {
-                      const videoId = (() => {
-                        const match = youtube_url.match(/[?&]v=([^&]+)/);
-                        return match ? match[1] : youtube_url;
-                      })();
+                     
+                      const videoId = extractYouTubeVideoID(youtube_url);
+
+if (!videoId) {
+  // Optionally skip or handle invalid IDs gracefully
+  return null;
+}
 
                       return (
                         <iframe
