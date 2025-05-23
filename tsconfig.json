@@ -22,6 +22,6 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "../../admin-panel/src/pages/api/delete.ts", "../../admin-panel/src/pages/api/insertvideos.ts", "../../admin-panel/src/pages/api/toggle_visibility.ts"],
   "exclude": ["node_modules"]
 }

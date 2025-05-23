@@ -1,9 +1,32 @@
 import React from "react";
 import Head from "next/head";
 import Image from "next/image";
-import Link from "next/link";
 
-const Services = () => {
+type Video = {
+  id: string;
+  title: string;
+  youtube_url: string;
+  visible: boolean;
+  created_at: string;
+};
+
+const fetchVideos = async (): Promise<Video[]> => {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/api/videos`, {
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to fetch videos");
+  return res.json();
+};
+
+const Services = async () => {
+  let videos: Video[] = [];
+
+  try {
+    videos = await fetchVideos();
+  } catch (error) {
+    console.error("Error fetching videos:", error);
+  }
+
   return (
     <>
       <Head>
@@ -33,7 +56,6 @@ const Services = () => {
 
             {/* Right Side Content */}
             <div className="lg:w-2/3 space-y-8">
-
               {/* Event Catering */}
               <div className="bg-white p-6 rounded-lg shadow-lg">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Event Catering</h3>
@@ -68,31 +90,34 @@ const Services = () => {
                 </div>
               </div>
 
-              {/* Video Section */}
+              {/* Video Section - dynamic from Supabase */}
               <div className="bg-white p-6 rounded-lg shadow-lg">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">See Our Work</h3>
                 <div className="flex flex-wrap justify-center gap-4">
-                  <iframe
-                    width="100%"
-                    height="315"
-                    src="https://www.youtube.com/embed/jIHAcf8wwI0"
-                    title="YouTube video player"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="rounded-lg shadow-md"
-                  ></iframe>
+                  {videos.length === 0 ? (
+                    <p className="text-gray-600">No videos available at the moment.</p>
+                  ) : (
+                    videos.map(({ id, youtube_url }) => {
+                      const videoId = (() => {
+                        const match = youtube_url.match(/[?&]v=([^&]+)/);
+                        return match ? match[1] : youtube_url;
+                      })();
 
-                  <iframe
-                    width="100%"
-                    height="315"
-                    src="https://www.youtube.com/embed/ebSm80N1Im0"
-                    title="YouTube video player"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="rounded-lg shadow-md"
-                  ></iframe>
+                      return (
+                        <iframe
+                          key={id}
+                          width="100%"
+                          height="315"
+                          src={`https://www.youtube.com/embed/${videoId}`}
+                          title="YouTube video player"
+                          frameBorder="0"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          className="rounded-lg shadow-md"
+                        />
+                      );
+                    })
+                  )}
                 </div>
               </div>
             </div>
