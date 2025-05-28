@@ -6,6 +6,8 @@ const Footer = () => {
       <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center sm:gap-12 gap-6">
         {/* Social Media Icons */}
         <div className="flex gap-6 sm:gap-12">
+
+
           <a href="https://www.instagram.com/foziaskitchen2022" target="_blank" rel="noopener noreferrer">
             <FaInstagram className="w-8 h-8 text-white" />
           </a>
