@@ -143,6 +143,10 @@ const Navbar = () => {
             <Link href="/reviews" className="hover:text-[#9b1c31] focus:outline-none">
                 Testimonials and Reviews
               </Link>
+
+            <Link href="/gallery" className="hover:text-[#9b1c31] focus:outline-none">
+                Gallery
+              </Link>
               
             <Link href="/menu" className="hover:text-[#9b1c31]">
               Menu
@@ -254,8 +258,11 @@ const Navbar = () => {
           </div>
 
           
-              <Link href="/reviews" onClick={() => setIsMobileMenuOpen(false)} className="mr-2">
+              <Link href="/reviews" className="py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
                 Testimonials and Reviews
+              </Link>
+              <Link href="/gallery" className="py-2 hover:text-[#9b1c31]" onClick={() => setIsMobileMenuOpen(false)}>
+                Gallery
               </Link>
 
               
