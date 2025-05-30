@@ -9,16 +9,17 @@ type GalleryItem = {
   visible: boolean;
   created_at: string;
   updated_at: string;
+  order: number; // Assuming `order` field exists in your database
 };
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === 'GET') {
     try {
-      // Query for gallery items that are visible
+      // Query for gallery items that are visible and sorted by `order` field
       const { data, error } = await supabase
         .from('gallery')
-        .select('id, type, url, title')
-        .order('created_at', { ascending: false });
+        .select('id, type, url, title, order') // Make sure to include the `order` field
+        .order('order', { ascending: true }); // Sort by the `order` field
 
       if (error) throw error;
 
