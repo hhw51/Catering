@@ -30,13 +30,7 @@ const GalleryPage = () => {
             <div className="bg-white p-6 rounded-lg shadow-lg mb-8">
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Our Gallery</h2>
               <div className="mb-6">
-                <Image
-                  alt="Gallery"
-                  src="/gallery.jpg"
-                  width={300}
-                  height={175}
-                  className="rounded-lg shadow-md mb-4"
-                />
+                
               </div>
               <p className="text-lg text-gray-800 mb-4">
                 Welcome to the gallery of Fozia's Kitchen! Here, you can explore a collection of our dishes, events, and special moments captured throughout our journey.
