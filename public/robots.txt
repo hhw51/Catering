@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://www.foziaskitchen.com
+
+# Sitemaps
+Sitemap: https://www.foziaskitchen.com/sitemap.xml
