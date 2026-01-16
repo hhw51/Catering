@@ -1,10 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { FaWhatsapp, FaInstagram, FaEnvelope } from "react-icons/fa";
 import MenuDownloadButton from "@/components/MenuDownloadButton";
 
 export const metadata: Metadata = {
   title: "Our Menu | Fozia's Kitchen",
-  description: "Explore the 2026 Buffet Menu by Fozia's Kitchen. View or download our full selection of catering options.",
+  description: "Explore the 2026 Buffet Menu by Fozia's Kitchen. View or download our full selection of catering options including Sandwich Platters, Mains, and Indo-Chinese fusion.",
 };
 
 const menu = [
@@ -127,7 +129,7 @@ export default function MenuPage() {
       <div className="text-center mb-16">
           <h1 className="text-4xl md:text-6xl font-bold text-[#154551] mb-4">Buffet Menu 2026</h1>
           <p className="text-gray-600 max-w-2xl mx-auto italic">
-              Welcome Soft Drinks & tailored packages available as per event’s requirement. Please contact us for a personalised quote.
+              Welcome Soft Drinks & tailored packages available as per event’s requirement.
           </p>
       </div>
 
@@ -140,14 +142,14 @@ export default function MenuPage() {
             {section.section.toUpperCase()}
           </h2>
           <div className="h-1 w-24 bg-[#C60151] mb-6"></div>
-          <p className="text-base md:text-lg text-zinc-700 mb-6">
+          <p className="text-base md:text-lg text-zinc-700 mb-6 font-medium">
             {section.description}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-8 gap-x-12">
             {section.items.map((item, index) => (
-              <div key={index} className="border-l-2 border-gray-100 pl-4 transition-all hover:border-[#C60151]">
-                <h4 className="text-lg md:text-xl font-semibold mb-1 text-[#154551]">
+              <div key={index} className="border-l-2 border-gray-100 pl-4 transition-all hover:border-[#C60151] group">
+                <h4 className="text-lg md:text-xl font-semibold mb-1 text-[#154551] group-hover:text-[#C60151] transition-colors">
                   {item.name.toUpperCase()}
                 </h4>
                 <p className="text-sm text-neutral-500 italic">
@@ -159,11 +161,48 @@ export default function MenuPage() {
         </div>
       ))}
 
-      <div className="mt-20 p-8 bg-gray-100 rounded-lg text-center">
-          <h3 className="text-2xl font-bold text-[#154551] mb-4">Additional Information</h3>
-          <p className="text-gray-700">Buffet setup is available at an additional cost.</p>
-          <p className="text-gray-700">Pricing depends on the number of guests and dishes required.</p>
-          <p className="text-gray-900 font-semibold mt-4">Please contact us for a personalised quote.</p>
+      {/* --- REVISED CONTACT SECTION --- */}
+      <div className="mt-20 p-10 bg-white border border-gray-100 shadow-xl rounded-2xl text-center max-w-4xl mx-auto">
+          <h3 className="text-3xl font-bold text-[#154551] mb-4">Ready to Plan Your Event?</h3>
+          <p className="text-gray-600 mb-8 text-lg">
+            Buffet setup is available at an additional cost. Pricing depends on the number of guests and dishes required.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            {/* Primary Contact Button */}
+            <Link href="/contact">
+              <button className="bg-[#C60151] text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-[#a50143] transition-all shadow-lg hover:shadow-pink-200/50 flex items-center gap-2 cursor-pointer">
+                <FaEnvelope /> Get a Personalised Quote
+              </button>
+            </Link>
+
+            {/* Social Quick Links */}
+            <div className="flex items-center gap-4">
+              <span className="text-gray-400 font-medium mr-2">Or reach out via:</span>
+              <a 
+                href="https://wa.me/+447543763836" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="bg-[#25D366] p-3 rounded-full text-white hover:scale-110 transition-transform shadow-md"
+                title="WhatsApp Us"
+              >
+                <FaWhatsapp className="w-6 h-6" />
+              </a>
+              <a 
+                href="https://www.instagram.com/foziaskitchen2022" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="bg-[#C13584] p-3 rounded-full text-white hover:scale-110 transition-transform shadow-md"
+                title="Follow on Instagram"
+              >
+                <FaInstagram className="w-6 h-6" />
+              </a>
+            </div>
+          </div>
+          
+          <p className="mt-8 text-sm text-gray-400 italic">
+            * We recommend booking at least 2 weeks in advance for large gatherings.
+          </p>
       </div>
     </main>
   );
