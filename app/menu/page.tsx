@@ -1,6 +1,5 @@
 import React from "react";
 import Head from "next/head";
-import Link from "next/link";
 
 // ✅ Type definitions
 type MenuItem = {
@@ -16,62 +15,80 @@ type MenuSection = {
 
 const menu: MenuSection[] = [
   {
-    section: "Appetizers",
-    description: "Start your event with a burst of flavor. Our appetizers set the tone for a delicious experience.",
+    section: "Sandwich Platters",
+    description: "Freshly prepared premium and basic platters, perfect for any gathering.",
     items: [
-      { name: "Chicken Spring Roll", tags: "crispy & golden" },
-      { name: "Vegetable Spring Roll (vegan)", tags: "light & crunchy" },
-      { name: "Humous with Bread Sticks (v)", tags: "creamy & savory" },
-      { name: "Chicken Lollipop", tags: "spicy & fun" },
-      { name: "Chicken Drumstick", tags: "classic snack" },
-      { name: "Chicken Wings", tags: "tangy & tender" },
-      { name: "Honey Wings", tags: "sweet glaze" },
-      { name: "Chicken/Lamb Kebabs", tags: "grilled perfection" },
-      { name: "Tandoori Chicken", tags: "smoky & bold" },
-      { name: "Chicken Strips", tags: "crispy bites" },
-      { name: "Chicken Pakoras", tags: "deep-fried delight" },
-      { name: "Onion Bhajis (v)", tags: "crunchy & spiced" },
-      { name: "Paneer Skewers (v)", tags: "cheesy bites" },
-      { name: "Chickeb Skewers", tags: "tender chunks" },
-      { name: "Papri Chaat", tags: "tangy & sweet" },
-      { name: "Samosa Chaat", tags: "spicy twist" },
-      { name: "Gol Gappay", tags: "bursting flavor" },
+      { name: "Mango & Chicken", tags: "Premium - 25 pieces" },
+      { name: "Chicken Club Sandwich", tags: "Premium - 25 pieces" },
+      { name: "Falafel & Hummus Wraps (Vegan)", tags: "Premium - 16 pieces" },
+      { name: "Chicken Mayo", tags: "32 pieces" },
+      { name: "Cheese / Tuna / Egg Mayo", tags: "32 pieces" },
+      { name: "Assorted Sandwich Platter", tags: "Choose any 3 fillings - 32 pieces" },
     ],
   },
   {
-    section: "Mains",
-    description: "Hearty and comforting dishes that make the centerpiece of your meal.",
+    section: "Pasta Platters",
+    description: "Hearty pasta dishes serving up to 12 guests per platter.",
     items: [
-      { name: "Chicken or Lamb Karahi", tags: "bold & flavorful" },
-      { name: "Chicken or Lamb Jalfrezi", tags: "spicy & saucy" },
-      { name: "Aloo Gosht (Lamb & Potato Curry)", tags: "traditional" },
-      { name: "Chicken Spinach", tags: "nutritious & rich" },
-      { name: "Mixed Vegetables (v)", tags: "vegetarian" },
-      { name: "Daal", tags: "protein-rich classic" },
-      { name: "Chick Peas Curry (Lahori Channay) - (v)", tags: "vegan & hearty" },
-      { name: "Chicken/Lamb Biryani (Signature Dish)", tags: "signature rice dish" },
-      { name: "Sandwich Platters", tags: "variety & convenient" },
+      { name: "Chicken or Lamb Lasagna", tags: "Rich & cheesy" },
+      { name: "Cheese & Tomato Pasta", tags: "Vegetarian favorite" },
+      { name: "Chicken Pasta", tags: "Savory & creamy" },
     ],
   },
   {
-    section: "Options",
-    description: "Flexible and fast! Choose from a variety of satisfying wraps and sliders.",
+    section: "Starters & Kebabs",
+    description: "A wide selection of bite-sized treats and traditional grilled favorites.",
     items: [
-      { name: "Egg Mayo, Chicken Mayo, Cheese Sandwich", tags: "classic flavors" },
-      { name: "Chicken Egg & Mayo Sandwich", tags: "creamy & filling" },
-      { name: "Falafel & Humous Wraps (Vegan)", tags: "vegan & delicious" },
-      { name: "Chicken Wraps", tags: "portable & tasty" },
-      { name: "Chicken or Beef Sliders", tags: "bite-sized burgers" },
+      { name: "Chicken Sliders & Wraps", tags: "Mini burgers & portable wraps" },
+      { name: "Assorted Mini Pizza", tags: "Party favorite" },
+      { name: "Quiche & Pastries", tags: "Cheese, onion, or chicken fillings" },
+      { name: "Chicken or Meat Seekh Kebab", tags: "Traditional or Cheesy options" },
+      { name: "Chicken Skewers", tags: "Grilled to perfection" },
+      { name: "Paneer Tikka Skewers", tags: "Vegetarian delight" },
     ],
   },
   {
-    section: "Desserts",
-    description: "Finish strong with sweet delights that leave a lasting impression.",
+    section: "Hot Starters & Samosas",
+    description: "Crispy, spicy, and golden-fried selections.",
     items: [
-      { name: "Kheer", tags: "creamy rice pudding" },
-      { name: "Gulab Jam", tags: "sweet syrupy treat" },
-      { name: "Trifle", tags: "layered dessert" },
-      { name: "Cupcakes", tags: "colorful & fun" },
+      { name: "Hot & Spicy Chicken Wings", tags: "Bold flavor" },
+      { name: "Tandoori Chicken Drumsticks", tags: "Smoky & tender" },
+      { name: "Meat or Veg Samosas", tags: "Crispy pastry triangles" },
+      { name: "Chicken or Veg Spring Rolls", tags: "Golden & crunchy" },
+      { name: "Onion Bhajis (Vegan)", tags: "Spiced & deep-fried" },
+      { name: "Dynamite Chicken", tags: "Spicy & saucy - 5 pieces" },
+    ],
+  },
+  {
+    section: "Mains & Curries",
+    description: "Our signature hearty dishes and traditional authentic curries.",
+    items: [
+      { name: "Chicken/Lamb Biryani", tags: "Signature rice dish" },
+      { name: "Butter Chicken", tags: "Mild & creamy" },
+      { name: "Chicken or Lamb Karahi", tags: "Traditional wok-cooked" },
+      { name: "Palak Paneer", tags: "Spinach & cottage cheese" },
+      { name: "Lamb Keema & Peas", tags: "Flavorful minced meat" },
+      { name: "Mixed Veg / Channay / Daal", tags: "Vegetarian & Vegan classics" },
+    ],
+  },
+  {
+    section: "Indo-Chinese & Sides",
+    description: "A fusion of flavors and essential accompaniments.",
+    items: [
+      { name: "Chicken Manchurian", tags: "Sweet & spicy fusion" },
+      { name: "Egg Fried Rice", tags: "The perfect side" },
+      { name: "Chicken Hakka Noodles", tags: "Stir-fried goodness" },
+      { name: "Chicken or Lamb Pilau", tags: "Aromatic flavored rice" },
+      { name: "Fresh Naan & Roti", tags: "Baked fresh" },
+    ],
+  },
+  {
+    section: "Fruit & Desserts",
+    description: "Sweet finishes to complement your meal.",
+    items: [
+      { name: "Fruit Kebab / Fruit Platter", tags: "Fresh & seasonal" },
+      { name: "Gajjar Halwa", tags: "Warm carrot pudding" },
+      { name: "Kheer", tags: "Traditional rice pudding" },
     ],
   },
 ];
@@ -83,20 +100,28 @@ const Menu = () => {
         <title>Our Menu | Fozia&apos;s Kitchen</title>
         <meta
           name="description"
-          content="Explore the diverse menu offered by Fozia's Kitchen. From appetizers to desserts, we have something to satisfy every taste."
+          content="Explore the 2026 Buffet Menu by Fozia's Kitchen. From Premium Sandwich Platters to Authentic Biryani and Indo-Chinese."
         />
       </Head>
 
       <main className="lg:mt-36 mt-24 mb-10 px-4 sm:px-8 max-w-7xl mx-auto overflow-x-hidden">
+        {/* PDF Download Section */}
         <div className="mb-8 text-right">
           <a
-            href="/menu.pdf"
+            href="/BUFFET MENU WEB VERSION.pdf" 
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block border border-pink-500 text-pink-500 px-4 py-2 rounded hover:bg-pink-500 hover:text-white transition"
+            className="inline-block border border-[#C60151] text-[#C60151] px-4 py-2 rounded hover:bg-[#C60151] hover:text-white transition font-medium"
           >
-            Download Full Menu (PDF)
+            Download 2026 Buffet Menu (PDF)
           </a>
+        </div>
+
+        <div className="text-center mb-16">
+            <h1 className="text-4xl md:text-6xl font-bold text-[#154551] mb-4">Buffet Menu 2026</h1>
+            <p className="text-gray-600 max-w-2xl mx-auto italic">
+                Tailored packages available as per event’s requirement. Please contact us for a personalised quote.
+            </p>
         </div>
 
         {menu.map((section) => (
@@ -107,7 +132,7 @@ const Menu = () => {
             >
               {section.section.toUpperCase()}
             </h2>
-            <div className="h-1 w-24 bg-pink-500 mb-6"></div>
+            <div className="h-1 w-24 bg-[#C60151] mb-6"></div>
             <p
               className="text-base md:text-lg text-zinc-700 mb-6"
               style={{ fontFamily: "Poppins", fontWeight: 400, lineHeight: "24px" }}
@@ -117,7 +142,7 @@ const Menu = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-8 gap-x-12">
               {section.items.map((item, index) => (
-                <div key={index}>
+                <div key={index} className="border-l-2 border-gray-100 pl-4">
                   <h4
                     className="text-lg md:text-xl font-semibold mb-1 break-words whitespace-normal"
                     style={{ fontFamily: "Poppins", color: "#154551" }}
@@ -125,7 +150,7 @@ const Menu = () => {
                     {item.name.toUpperCase()}
                   </h4>
                   <p
-                    className="text-sm text-neutral-700 break-words whitespace-normal"
+                    className="text-sm text-neutral-500 italic break-words whitespace-normal"
                     style={{ fontFamily: "Poppins", fontWeight: 400, lineHeight: "24px" }}
                   >
                     {item.tags}
@@ -135,6 +160,12 @@ const Menu = () => {
             </div>
           </div>
         ))}
+
+        <div className="mt-20 p-8 bg-gray-100 rounded-lg text-center">
+            <h3 className="text-2xl font-bold text-[#154551] mb-4">Additional Information</h3>
+            <p className="text-gray-700">Buffet setup is available at an additional cost.</p>
+            <p className="text-gray-700">Pricing depends on the number of guests and dishes required.</p>
+        </div>
       </main>
     </>
   );
