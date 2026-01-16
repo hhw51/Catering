@@ -56,32 +56,34 @@ const AboutUs = () => {
           <div className="mt-16">
             <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">Meet the Team</h2>
             
-            {/* Team Image */}
-            <div className="text-center mb-8">
+            {/* Team Image - Centered and Smaller */}
+            <div className="flex justify-center mb-12">
               <Image
                 alt="Team"
-                src="/meet.jpg" // Replace with actual image path of your team
-                width={600}
-                height={400}
-                className="rounded-lg shadow-md"
+                src="/meet.jpg" 
+                width={400} // Reduced from 600
+                height={266}
+                className="rounded-lg shadow-md object-cover"
               />
             </div>
             
             {/* Team Member Descriptions */}
             <div className="lg:flex lg:space-x-8 justify-center">
+              {/* Left Card: Fozia Sheikh */}
               <div className="bg-white p-6 rounded-lg shadow-lg text-center mb-8 lg:mb-0 lg:w-1/3">
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">John Doe</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">Fozia Sheikh</h3>
                 <p className="text-lg text-gray-800">Executive Chef</p>
                 <p className="text-lg text-gray-800 mt-2">
-                  John is the heart of our kitchen, bringing over 20 years of experience in culinary arts to lead our team in creating mouthwatering meals.
+                  Fozia is the heart of our kitchen, bringing over 10 plus years of experience in culinary arts to lead our team in creating mouthwatering meals.
                 </p>
               </div>
 
+              {/* Right Card: Hassan Asif */}
               <div className="bg-white p-6 rounded-lg shadow-lg text-center mb-8 lg:mb-0 lg:w-1/3">
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Jane Smith</h3>
-                <p className="text-lg text-gray-800">Event Coordinator</p>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">Hassan Asif</h3>
+                <p className="text-lg text-gray-800">Managing Director</p>
                 <p className="text-lg text-gray-800 mt-2">
-                  Jane coordinates all our events with precision, ensuring each event runs smoothly, and your experience is seamless and memorable.
+                  Hassan coordinates all our events with precision, ensuring each event runs smoothly, and your experience is seamless and memorable.
                 </p>
               </div>
             </div>
