@@ -123,7 +123,6 @@ export default function MenuPage() {
   return (
     <main className="lg:mt-36 mt-24 mb-10 px-4 sm:px-8 max-w-7xl mx-auto overflow-x-hidden">
       
-      {/* Interactive Client Component for PDF action */}
       <MenuDownloadButton />
 
       <div className="text-center mb-16">
@@ -161,46 +160,46 @@ export default function MenuPage() {
         </div>
       ))}
 
-      {/* --- REVISED CONTACT SECTION --- */}
-      <div className="mt-20 p-10 bg-white border border-gray-100 shadow-xl rounded-2xl text-center max-w-4xl mx-auto">
-          <h3 className="text-3xl font-bold text-[#154551] mb-4">Ready to Plan Your Event?</h3>
-          <p className="text-gray-600 mb-8 text-lg">
+      {/* --- REFINED CONTACT SECTION --- */}
+      <div className="mt-20 p-6 md:p-10 bg-white border border-gray-100 shadow-xl rounded-2xl text-center max-w-3xl mx-auto">
+          <h3 className="text-2xl md:text-3xl font-bold text-[#154551] mb-3">Ready to Plan Your Event?</h3>
+          <p className="text-gray-600 mb-8 text-sm md:text-base leading-relaxed">
             Buffet setup is available at an additional cost. Pricing depends on the number of guests and dishes required.
           </p>
           
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            {/* Primary Contact Button */}
-            <Link href="/contact">
-              <button className="bg-[#C60151] text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-[#a50143] transition-all shadow-lg hover:shadow-pink-200/50 flex items-center gap-2 cursor-pointer">
-                <FaEnvelope /> Get a Personalised Quote
+          <div className="flex flex-col items-center gap-6">
+            {/* Primary Contact Button - Compact & Pill-shaped */}
+            <Link href="/contact" className="w-full sm:w-auto">
+              <button className="w-full sm:w-auto bg-[#C60151] text-white px-6 py-2.5 rounded-full font-bold text-base hover:bg-[#a50143] transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                <FaEnvelope className="text-sm" /> Get a Personalised Quote
               </button>
             </Link>
 
-            {/* Social Quick Links */}
-            <div className="flex items-center gap-4">
-              <span className="text-gray-400 font-medium mr-2">Or reach out via:</span>
-              <a 
-                href="https://wa.me/+447543763836" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="bg-[#25D366] p-3 rounded-full text-white hover:scale-110 transition-transform shadow-md"
-                title="WhatsApp Us"
-              >
-                <FaWhatsapp className="w-6 h-6" />
-              </a>
-              <a 
-                href="https://www.instagram.com/foziaskitchen2022" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="bg-[#C13584] p-3 rounded-full text-white hover:scale-110 transition-transform shadow-md"
-                title="Follow on Instagram"
-              >
-                <FaInstagram className="w-6 h-6" />
-              </a>
+            {/* Social Quick Links - Properly Aligned */}
+            <div className="flex flex-col sm:flex-row items-center gap-3 mt-2">
+              <span className="text-gray-400 text-sm font-medium">Or reach out via:</span>
+              <div className="flex items-center gap-3">
+                <a 
+                  href="https://wa.me/+447543763836" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="bg-[#25D366] p-2.5 rounded-full text-white hover:scale-110 transition-transform shadow-sm"
+                >
+                  <FaWhatsapp className="w-5 h-5" />
+                </a>
+                <a 
+                  href="https://www.instagram.com/foziaskitchen2022" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="bg-[#C13584] p-2.5 rounded-full text-white hover:scale-110 transition-transform shadow-sm"
+                >
+                  <FaInstagram className="w-5 h-5" />
+                </a>
+              </div>
             </div>
           </div>
           
-          <p className="mt-8 text-sm text-gray-400 italic">
+          <p className="mt-8 text-[11px] md:text-xs text-gray-400 italic">
             * We recommend booking at least 2 weeks in advance for large gatherings.
           </p>
       </div>
