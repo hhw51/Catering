@@ -11,7 +11,7 @@ const ContactPage = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    phone: "", // This will store the full E.164 formatted number (e.g., +447427094260)
+    phone: "", 
     subject: "",
     message: "",
   });
@@ -21,6 +21,7 @@ const ContactPage = () => {
   };
 
   const handlePhoneChange = (value: string | undefined) => {
+    // Optional: Additional layer of protection to manually slice the string if needed
     setFormData({ ...formData, phone: value || "" });
   };
 
@@ -56,7 +57,6 @@ const ContactPage = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // 1. Mandatory check
     if (!formData.phone) {
       toast({
         title: "Error!",
@@ -66,7 +66,6 @@ const ContactPage = () => {
       return;
     }
 
-    // 2. Validation Map: Country Code -> Expected digits AFTER the code
     const validationMap: { [key: string]: number } = {
       "+44": 10,  // UK
       "+353": 9,   // Ireland
@@ -77,10 +76,7 @@ const ContactPage = () => {
       "+34": 9,    // Spain
     };
 
-    // Find which country code was used
     const countryCode = Object.keys(validationMap).find(code => formData.phone.startsWith(code));
-    
-    // Extract only the digits entered by the user (excluding the country code)
     const userEnteredDigits = formData.phone.replace(countryCode || '', '').replace(/\D/g, '');
 
     if (countryCode) {
@@ -94,11 +90,10 @@ const ContactPage = () => {
         return;
       }
     } else {
-      // Fallback for other countries: enforce a reasonable minimum
-      if (userEnteredDigits.length < 8) {
+      if (userEnteredDigits.length < 8 || userEnteredDigits.length > 13) {
         toast({
           title: "Invalid Number",
-          description: "The phone number entered is too short.",
+          description: "Please enter a valid length phone number.",
           variant: "destructive",
         });
         return;
@@ -106,8 +101,6 @@ const ContactPage = () => {
     }
 
     const dynamicValue = 1.0;
-
-    // Trigger Google Ads Conversion
     if ((window as any).gtag) {
       (window as any).gtag('event', 'conversion', {
         send_to: 'AW-16963721105/jd4MCL7lkrsaEJGv95g_',
@@ -191,6 +184,9 @@ const ContactPage = () => {
                   defaultCountry="GB"
                   value={formData.phone}
                   onChange={handlePhoneChange}
+                  // RESTRICT INPUT LENGTH HERE (Standard UK is +44 + 10 digits = 13 chars)
+                  // 15 allows for variations or spaces in other countries
+                  maxLength={15} 
                   className="w-full p-2 rounded-lg border border-gray-300 bg-white focus-within:ring-2 focus-within:ring-[#C60151] transition shadow-sm"
                   required
                 />
@@ -273,7 +269,7 @@ const ContactPage = () => {
           <h3 className="text-2xl font-semibold text-center mb-4">Find Us</h3>
           <div className="relative w-full h-64 sm:h-96 overflow-hidden rounded-xl shadow-lg">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2371.4398144216345!2d-2.1818276!3d53.532356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487bb081045f442b%3A0xc023d8495a43587b!2s112%20Mosedale%20Rd%2C%20Middleton%2C%20Manchester%20M24%205QP!5e0!3m2!1sen!2suk!4v1715000000000!5m2!1sen!2suk"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2371.3283259974574!2d-2.2036665234976766!3d53.53372296068695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487bb0db3e9a7e0d%3A0xc3f1f1d1f1f1f1f1!2s112%20Mosedale%20Rd%2C%20Middleton%2C%20Manchester%20M24%205QP%2C%20UK!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
               width="100%"
               height="100%"
               style={{ border: 0 }}
