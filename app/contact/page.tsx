@@ -11,7 +11,7 @@ const ContactPage = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    phone: "", // Mandatory mobile field
+    phone: "", // This will store the full E.164 formatted number (e.g., +447427094260)
     subject: "",
     message: "",
   });
@@ -20,7 +20,6 @@ const ContactPage = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // Handler for the phone input component
   const handlePhoneChange = (value: string | undefined) => {
     setFormData({ ...formData, phone: value || "" });
   };
@@ -57,7 +56,7 @@ const ContactPage = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Mandatory check for phone
+    // 1. Mandatory check
     if (!formData.phone) {
       toast({
         title: "Error!",
@@ -65,6 +64,45 @@ const ContactPage = () => {
         variant: "destructive",
       });
       return;
+    }
+
+    // 2. Validation Map: Country Code -> Expected digits AFTER the code
+    const validationMap: { [key: string]: number } = {
+      "+44": 10,  // UK
+      "+353": 9,   // Ireland
+      "+33": 9,    // France
+      "+49": 11,   // Germany
+      "+31": 9,    // Netherlands
+      "+32": 9,    // Belgium
+      "+34": 9,    // Spain
+    };
+
+    // Find which country code was used
+    const countryCode = Object.keys(validationMap).find(code => formData.phone.startsWith(code));
+    
+    // Extract only the digits entered by the user (excluding the country code)
+    const userEnteredDigits = formData.phone.replace(countryCode || '', '').replace(/\D/g, '');
+
+    if (countryCode) {
+      const expectedLength = validationMap[countryCode];
+      if (userEnteredDigits.length !== expectedLength) {
+        toast({
+          title: "Invalid Number",
+          description: `For ${countryCode}, expected ${expectedLength} digits. You entered ${userEnteredDigits.length}.`,
+          variant: "destructive",
+        });
+        return;
+      }
+    } else {
+      // Fallback for other countries: enforce a reasonable minimum
+      if (userEnteredDigits.length < 8) {
+        toast({
+          title: "Invalid Number",
+          description: "The phone number entered is too short.",
+          variant: "destructive",
+        });
+        return;
+      }
     }
 
     const dynamicValue = 1.0;
@@ -82,15 +120,11 @@ const ContactPage = () => {
     try {
       const response = await fetch("/api/send-contact-email", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) {
-        throw new Error("Failed to send message");
-      }
+      if (!response.ok) throw new Error("Failed to send message");
 
       toast({
         title: "Success!",
@@ -98,7 +132,6 @@ const ContactPage = () => {
         variant: "success",
       });
 
-      // Clear the form
       setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (error) {
       toast({
@@ -117,14 +150,11 @@ const ContactPage = () => {
           Reach out with questions, requests or feedback — we’d love to hear from you.
         </p>
 
-        {/* Contact Form */}
         <div className="max-w-4xl mx-auto bg-white p-10 rounded-2xl shadow-2xl border border-gray-100">
           <form onSubmit={handleSubmit} className="space-y-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-                  Full Name
-                </label>
+                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
                 <input
                   id="name"
                   name="name"
@@ -137,9 +167,7 @@ const ContactPage = () => {
                 />
               </div>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                  Email Address
-                </label>
+                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
                 <input
                   id="email"
                   name="email"
@@ -153,7 +181,6 @@ const ContactPage = () => {
               </div>
             </div>
 
-            {/* Mobile Number Field with Flag Selector */}
             <div className="flex flex-col">
               <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
                 Mobile Number (Mandatory)
@@ -183,9 +210,7 @@ const ContactPage = () => {
             </div>
 
             <div>
-              <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">
-                Subject
-              </label>
+              <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">Subject</label>
               <input
                 id="subject"
                 name="subject"
@@ -199,9 +224,7 @@ const ContactPage = () => {
             </div>
 
             <div>
-              <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
-                Message
-              </label>
+              <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Message</label>
               <textarea
                 id="message"
                 name="message"
@@ -215,55 +238,32 @@ const ContactPage = () => {
             </div>
 
             <div className="text-center">
-              <Button className="bg-[#C60151] hover:bg-[#7a1e2e] text-white px-8 py-3 rounded-full transition duration-300">
+              <Button type="submit" className="bg-[#C60151] hover:bg-[#7a1e2e] text-white px-8 py-3 rounded-full transition duration-300">
                 Send Message
               </Button>
             </div>
           </form>
         </div>
 
-        {/* Contact Information */}
+        {/* Contact Details Section */}
         <div className="mt-16 text-center text-gray-800">
           <h3 className="text-2xl font-semibold mb-4">Contact Details</h3>
           <p className="mb-3">
             📞 <strong>Phone:</strong> +447543763836{" "}
-            <button
-              onClick={() => copyToClipboard("+447543763836", "Phone")}
-              className="ml-1 text-[#9b1c31] hover:text-[#7a1e2e]"
-            >
-              <img
-                src="https://img.icons8.com/ios/50/000000/copy.png"
-                alt="Copy Icon"
-                style={{ width: '20px', height: '20px', verticalAlign: 'middle' }}
-              />
+            <button onClick={() => copyToClipboard("+447543763836", "Phone")} className="ml-1 text-[#C60151]">
+              <img src="https://img.icons8.com/ios/50/000000/copy.png" alt="Copy" style={{ width: '20px', verticalAlign: 'middle' }} />
             </button>
           </p>
           <p className="mb-3">
             ✉️ <strong>Email:</strong> orders@foziaskitchen.com{" "}
-            <button
-              onClick={() => copyToClipboard("orders@foziaskitchen.com", "Email")}
-              className="ml-1 text-[#9b1c31] hover:text-[#7a1e2e]"
-            >
-              <img
-                src="https://img.icons8.com/ios/50/000000/copy.png"
-                alt="Copy Icon"
-                style={{ width: '20px', height: '20px', verticalAlign: 'middle' }}
-              />
+            <button onClick={() => copyToClipboard("orders@foziaskitchen.com", "Email")} className="ml-1 text-[#C60151]">
+              <img src="https://img.icons8.com/ios/50/000000/copy.png" alt="Copy" style={{ width: '20px', verticalAlign: 'middle' }} />
             </button>
           </p>
           <p className="mb-3">
             🏠 <strong>Address:</strong> 112 Mosedale Rd, Middleton, Manchester M24 5QP, United Kingdom{" "}
-            <button
-              onClick={() =>
-                copyToClipboard("112 Mosedale Rd, Middleton, Manchester M24 5QP, United Kingdom", "Address")
-              }
-              className="ml-1 text-[#9b1c31] hover:text-[#7a1e2e]"
-            >
-              <img
-                src="https://img.icons8.com/ios/50/000000/copy.png"
-                alt="Copy Icon"
-                style={{ width: '20px', height: '20px', verticalAlign: 'middle' }}
-              />
+            <button onClick={() => copyToClipboard("112 Mosedale Rd...", "Address")} className="ml-1 text-[#C60151]">
+              <img src="https://img.icons8.com/ios/50/000000/copy.png" alt="Copy" style={{ width: '20px', verticalAlign: 'middle' }} />
             </button>
           </p>
         </div>
@@ -273,7 +273,7 @@ const ContactPage = () => {
           <h3 className="text-2xl font-semibold text-center mb-4">Find Us</h3>
           <div className="relative w-full h-64 sm:h-96 overflow-hidden rounded-xl shadow-lg">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2371.325624796336!2d-2.1882343!3d53.541416!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487bb0db36340f11%3A0xc47e3371990c746e!2s112%20Mosedale%20Rd%2C%20Middleton%2C%20Manchester%20M24%205QP!5e0!3m2!1sen!2suk!4v1710000000000!5m2!1sen!2suk"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2371.4398144216345!2d-2.1818276!3d53.532356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487bb081045f442b%3A0xc023d8495a43587b!2s112%20Mosedale%20Rd%2C%20Middleton%2C%20Manchester%20M24%205QP!5e0!3m2!1sen!2suk!4v1715000000000!5m2!1sen!2suk"
               width="100%"
               height="100%"
               style={{ border: 0 }}

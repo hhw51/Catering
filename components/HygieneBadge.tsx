@@ -3,34 +3,43 @@ import Image from "next/image";
 
 const HygieneBadge = () => {
   return (
-    <div className="w-full bg-white py-6">
-      <div className="max-w-7xl mx-auto px-4 flex flex-col items-center gap-2">
-        {/* Subtle Label */}
-        <span className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#154551] font-bold opacity-80">
-          Food Safety & Quality
-        </span>
-        
-        {/* The Clickable Rating Image */}
-        <a 
-          href="https://ratings.food.gov.uk/business/1551161/fozias-kitchen" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="transition-all duration-300 hover:scale-105 hover:opacity-90 block"
-        >
-          <Image 
-            src="/rating.png" 
-            alt="Food Hygiene Rating 5 - Very Good" 
-            width={160} // Set a base width
-            height={64} // Set a base height
-            className="h-12 md:h-16 w-auto drop-shadow-sm"
-            priority={true} // High priority because it's at the top of the homepage
-          />
-        </a>
+    <div className="w-full py-12 bg-gray-50">
+      <div className="container mx-auto px-4">
+        <div className="max-w-xl mx-auto bg-white rounded-lg shadow-lg p-8 transition-transform duration-300 hover:scale-105 border border-gray-100">
+          <div className="flex flex-col items-center gap-4">
+            {/* Design-matched Header */}
+            <h2 className="text-xl font-bold text-center text-[#C60151] uppercase tracking-wider">
+              Food Safety & Quality
+            </h2>
+            
+            <div className="w-full flex justify-center py-2">
+              <a 
+                href="https://ratings.food.gov.uk/business/1551161/fozias-kitchen" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="transition-opacity duration-300 hover:opacity-80 block"
+              >
+                <Image 
+                  src="/rating.png" 
+                  alt="Food Hygiene Rating 5 - Very Good" 
+                  width={240} // Increased size
+                  height={96} 
+                  className="h-20 md:h-24 w-auto drop-shadow-md"
+                  priority={true}
+                />
+              </a>
+            </div>
 
-        {/* Verification Text */}
-        <p className="text-[10px] text-gray-400 font-medium">
-          Click to view official FSA rating
-        </p>
+            <div className="text-center">
+              <p className="text-sm text-gray-600 font-medium italic">
+                &quot;Maintaining the highest standards for our kitchen and your events.&quot;
+              </p>
+              <p className="text-[10px] text-gray-400 mt-2 uppercase tracking-tighter">
+                Click badge to verify official FSA rating
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
