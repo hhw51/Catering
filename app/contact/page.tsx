@@ -241,27 +241,97 @@ const ContactPage = () => {
           </form>
         </div>
 
-        {/* Contact Details Section */}
-        <div className="mt-16 text-center text-gray-800">
-          <h3 className="text-2xl font-semibold mb-4">Contact Details</h3>
-          <p className="mb-3">
-            📞 <strong>Phone:</strong> +447543763836{" "}
-            <button onClick={() => copyToClipboard("+447543763836", "Phone")} className="ml-1 text-[#C60151]">
-              <img src="https://img.icons8.com/ios/50/000000/copy.png" alt="Copy" style={{ width: '20px', verticalAlign: 'middle' }} />
-            </button>
-          </p>
-          <p className="mb-3">
-            ✉️ <strong>Email:</strong> orders@foziaskitchen.com{" "}
-            <button onClick={() => copyToClipboard("orders@foziaskitchen.com", "Email")} className="ml-1 text-[#C60151]">
-              <img src="https://img.icons8.com/ios/50/000000/copy.png" alt="Copy" style={{ width: '20px', verticalAlign: 'middle' }} />
-            </button>
-          </p>
-          <p className="mb-3">
-            🏠 <strong>Address:</strong> 112 Mosedale Rd, Middleton, Manchester M24 5QP, United Kingdom{" "}
-            <button onClick={() => copyToClipboard("112 Mosedale Rd...", "Address")} className="ml-1 text-[#C60151]">
-              <img src="https://img.icons8.com/ios/50/000000/copy.png" alt="Copy" style={{ width: '20px', verticalAlign: 'middle' }} />
-            </button>
-          </p>
+{/* Contact Information */}
+<div className="mt-16 text-center text-gray-800">
+          <h3 className="text-2xl font-semibold mb-6">Contact Details</h3>
+          
+          <div className="space-y-4">
+            {/* Phone */}
+            <div className="flex items-center justify-center gap-2">
+              <span className="text-lg">📞</span>
+              <strong>Phone:</strong> 
+              <span>+44 7543 763836</span>
+              <button 
+                onClick={() => copyToClipboard("+447543763836", "Phone")}
+                className="ml-2 p-1.5 hover:bg-gray-200 rounded-md transition-colors group"
+                title="Copy Phone Number"
+              >
+                <svg 
+                  xmlns="http://www.w3.org/2000/svg" 
+                  width="18" 
+                  height="18" 
+                  viewBox="0 0 24 24" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  strokeWidth="2" 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round" 
+                  className="text-gray-500 group-hover:text-[#C60151]"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+
+            {/* Email */}
+            <div className="flex items-center justify-center gap-2">
+              <span className="text-lg">✉️</span>
+              <strong>Email:</strong> 
+              <span>orders@foziaskitchen.com</span>
+              <button 
+                onClick={() => copyToClipboard("orders@foziaskitchen.com", "Email")}
+                className="ml-2 p-1.5 hover:bg-gray-200 rounded-md transition-colors group"
+                title="Copy Email"
+              >
+                <svg 
+                  xmlns="http://www.w3.org/2000/svg" 
+                  width="18" 
+                  height="18" 
+                  viewBox="0 0 24 24" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  strokeWidth="2" 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round" 
+                  className="text-gray-500 group-hover:text-[#C60151]"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+
+            {/* Address */}
+            <div className="flex items-center justify-center gap-2">
+              <span className="text-lg">🏠</span>
+              <strong>Address:</strong> 
+              <span className="max-w-[300px] sm:max-w-none text-center">
+                112 Mosedale Rd, Middleton, Manchester M24 5QP
+              </span>
+              <button 
+                onClick={() => copyToClipboard("112 Mosedale Rd, Middleton, Manchester M24 5QP, United Kingdom", "Address")}
+                className="ml-2 p-1.5 hover:bg-gray-200 rounded-md transition-colors group"
+                title="Copy Address"
+              >
+                <svg 
+                  xmlns="http://www.w3.org/2000/svg" 
+                  width="18" 
+                  height="18" 
+                  viewBox="0 0 24 24" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  strokeWidth="2" 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round" 
+                  className="text-gray-500 group-hover:text-[#C60151]"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Google Maps Section */}
