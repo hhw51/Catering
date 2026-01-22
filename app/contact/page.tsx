@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import PhoneInput from 'react-phone-number-input';
+import 'react-phone-number-input/style.css';
 
 const ContactPage = () => {
   const { toast } = useToast();
@@ -9,12 +11,18 @@ const ContactPage = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "", // Mandatory mobile field
     subject: "",
     message: "",
   });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  // Handler for the phone input component
+  const handlePhoneChange = (value: string | undefined) => {
+    setFormData({ ...formData, phone: value || "" });
   };
 
   const handleTextAreaChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -30,39 +38,47 @@ const ContactPage = () => {
       });
     });
   };
+
   const gtag_report_conversion = (url?: string) => {
     const callback = function () {
       if (typeof url !== 'undefined') {
-        window.location.assign(url); // Use .assign to navigate
+        window.location.assign(url);
       }
     };
-    (window as any).gtag('event', 'conversion', {
-      'send_to': 'AW-16963721105/jd4MCL7lkrsaEJGv95g_', // Your conversion label (retrieved from Google Ads)
-      'event_callback': callback,
-    });
+    if ((window as any).gtag) {
+      (window as any).gtag('event', 'conversion', {
+        'send_to': 'AW-16963721105/jd4MCL7lkrsaEJGv95g_',
+        'event_callback': callback,
+      });
+    }
     return false;
   };
-  
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Define dynamic conversion value (if needed)
-    const dynamicValue = 1.0;  // You can dynamically set this value based on your logic
+    // Mandatory check for phone
+    if (!formData.phone) {
+      toast({
+        title: "Error!",
+        description: "Please provide a valid mobile number.",
+        variant: "destructive",
+      });
+      return;
+    }
 
-    // Trigger the Google Ads Conversion Event on form submission
+    const dynamicValue = 1.0;
+
+    // Trigger Google Ads Conversion
     if ((window as any).gtag) {
       (window as any).gtag('event', 'conversion', {
-        send_to: 'AW-16963721105/jd4MCL7lkrsaEJGv95g_', // Conversion label from Google Ads
-        value: dynamicValue,  // Conversion value
-        currency: 'GBP',  // Currency (set to GBP as per your setup)
+        send_to: 'AW-16963721105/jd4MCL7lkrsaEJGv95g_',
+        value: dynamicValue,
+        currency: 'GBP',
       });
-
-      // Call the conversion report function
       gtag_report_conversion();
     }
 
-    // Call the API to send the form data
     try {
       const response = await fetch("/api/send-contact-email", {
         method: "POST",
@@ -76,17 +92,15 @@ const ContactPage = () => {
         throw new Error("Failed to send message");
       }
 
-      // Toast success message
       toast({
         title: "Success!",
         description: "Your message has been sent successfully.",
         variant: "success",
       });
 
-      // Clear the form after successful submission
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      // Clear the form
+      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (error) {
-      // Toast error message if something goes wrong
       toast({
         title: "Error!",
         description: "Failed to send your message, please try again later.",
@@ -118,7 +132,7 @@ const ContactPage = () => {
                   onChange={handleInputChange}
                   type="text"
                   placeholder="John Doe"
-                  className="w-full p-4 rounded-lg border border-gray-300 focus:ring-[#9b1c31] focus:border-[#9b1c31] transition shadow-sm"
+                  className="w-full p-4 rounded-lg border border-gray-300 focus:ring-[#C60151] focus:border-[#C60151] transition shadow-sm outline-none"
                   required
                 />
               </div>
@@ -133,10 +147,39 @@ const ContactPage = () => {
                   onChange={handleInputChange}
                   type="email"
                   placeholder="you@example.com"
-                  className="w-full p-4 rounded-lg border border-gray-300 focus:ring-[#9b1c31] focus:border-[#9b1c31] transition shadow-sm"
+                  className="w-full p-4 rounded-lg border border-gray-300 focus:ring-[#C60151] focus:border-[#C60151] transition shadow-sm outline-none"
                   required
                 />
               </div>
+            </div>
+
+            {/* Mobile Number Field with Flag Selector */}
+            <div className="flex flex-col">
+              <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+                Mobile Number (Mandatory)
+              </label>
+              <div className="phone-input-container">
+                <PhoneInput
+                  international
+                  defaultCountry="GB"
+                  value={formData.phone}
+                  onChange={handlePhoneChange}
+                  className="w-full p-2 rounded-lg border border-gray-300 bg-white focus-within:ring-2 focus-within:ring-[#C60151] transition shadow-sm"
+                  required
+                />
+              </div>
+              <style jsx global>{`
+                .PhoneInputInput {
+                  outline: none;
+                  border: none;
+                  padding: 0.5rem;
+                  font-size: 1rem;
+                  width: 100%;
+                }
+                .PhoneInputCountry {
+                  padding-left: 0.5rem;
+                }
+              `}</style>
             </div>
 
             <div>
@@ -150,7 +193,7 @@ const ContactPage = () => {
                 onChange={handleInputChange}
                 type="text"
                 placeholder="Event Inquiry / Feedback"
-                className="w-full p-4 rounded-lg border border-gray-300 focus:ring-[#9b1c31] focus:border-[#9b1c31] transition shadow-sm"
+                className="w-full p-4 rounded-lg border border-gray-300 focus:ring-[#C60151] focus:border-[#C60151] transition shadow-sm outline-none"
                 required
               />
             </div>
@@ -166,7 +209,7 @@ const ContactPage = () => {
                 onChange={handleTextAreaChange}
                 rows={6}
                 placeholder="Tell us about your event or ask a question..."
-                className="w-full p-4 rounded-lg border border-gray-300 focus:ring-[#9b1c31] focus:border-[#9b1c31] transition shadow-sm resize-none"
+                className="w-full p-4 rounded-lg border border-gray-300 focus:ring-[#C60151] focus:border-[#C60151] transition shadow-sm resize-none outline-none"
                 required
               ></textarea>
             </div>
@@ -230,14 +273,13 @@ const ContactPage = () => {
           <h3 className="text-2xl font-semibold text-center mb-4">Find Us</h3>
           <div className="relative w-full h-64 sm:h-96 overflow-hidden rounded-xl shadow-lg">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2369.770421729771!2d-2.2116954!3d53.5618656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487bbb710e922b0d%3A0x118b6874e6beacde!2sFozia&#39;s%20Kitchen!5e0!3m2!1sen!2s!4v1744365921030!5m2!1sen!2s"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2371.325624796336!2d-2.1882343!3d53.541416!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487bb0db36340f11%3A0xc47e3371990c746e!2s112%20Mosedale%20Rd%2C%20Middleton%2C%20Manchester%20M24%205QP!5e0!3m2!1sen!2suk!4v1710000000000!5m2!1sen!2suk"
               width="100%"
               height="100%"
-              frameBorder="0"
               style={{ border: 0 }}
               allowFullScreen={true}
-              aria-hidden="false"
-              tabIndex={0}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
             ></iframe>
           </div>
         </div>

@@ -14,39 +14,50 @@ const transporter = nodemailer.createTransport({
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === "POST") {
-    const { name, email, subject, message } = req.body;
+    // Added 'phone' to the destructured body
+    const { name, email, phone, subject, message } = req.body;
 
-    if (!name || !email || !subject || !message) {
-      return res.status(400).json({ error: "Missing name, email, subject, or message" });
+    // Added 'phone' to the validation check
+    if (!name || !email || !phone || !subject || !message) {
+      return res.status(400).json({ error: "Missing required fields: name, email, phone, subject, or message" });
     }
 
     // Email to the customer (user who submitted the form)
     const customerMailOptions = {
-      from: process.env.ZOHO_USER, // Sender's email (Zoho email)
+      from: process.env.ZOHO_USER,
       to: email,
       subject: "Thank you for contacting Fozia's Kitchen!",
       html: `
-        <div style="font-family: Arial, sans-serif;">
-          <h2 style="color: #2d2d2d;">Thank you for contacting Fozia's Kitchen!</h2>
-          <p style="color: #2d2d2d;">We’ve received your message and will get back to you as soon as possible. Here are the details of your message:</p>
-          <p><strong>Subject:</strong> ${subject}</p>
-          <p><strong>Message:</strong> ${message}</p>
-          <p style="color: #2d2d2d;">Thank you for reaching out to us!</p>
+        <div style="font-family: Arial, sans-serif; color: #333; line-height: 1.6;">
+          <h2 style="color: #C60151;">Thank you for contacting Fozia's Kitchen!</h2>
+          <p>We’ve received your message and will get back to you as soon as possible. Here are the details we received:</p>
+          <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; border-left: 4px solid #C60151;">
+            <p><strong>Subject:</strong> ${subject}</p>
+            <p><strong>Phone:</strong> ${phone}</p>
+            <p><strong>Message:</strong> ${message}</p>
+          </div>
+          <p>If you need immediate assistance, feel free to call us directly.</p>
+          <p>Thank you for reaching out to us!</p>
         </div>
       `,
     };
 
     // Email to the website owner (admin)
     const ownerMailOptions = {
-      from: process.env.ZOHO_USER, // Sender's email (Zoho email)
-      to: "orders@foziaskitchen.com", // The email you want to receive the contact form submissions
-      subject: subject,
+      from: process.env.ZOHO_USER,
+      to: "orders@foziaskitchen.com",
+      subject: `New Contact Form: ${subject}`,
       html: `
-        <div style="font-family: Arial, sans-serif;">
-          <h2 style="color: #2d2d2d;">New Contact Form Submission</h2>
+        <div style="font-family: Arial, sans-serif; color: #333; line-height: 1.6;">
+          <h2 style="color: #C60151; border-bottom: 1px solid #eee; padding-bottom: 10px;">New Contact Form Submission</h2>
           <p><strong>Name:</strong> ${name}</p>
           <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Message:</strong> ${message}</p>
+          <p><strong>Phone Number:</strong> <a href="tel:${phone}">${phone}</a></p>
+          <p><strong>Subject:</strong> ${subject}</p>
+          <p style="margin-top: 20px;"><strong>Message:</strong></p>
+          <div style="background: #f4f4f4; padding: 15px; border-radius: 5px; font-style: italic;">
+            ${message}
+          </div>
         </div>
       `,
     };
