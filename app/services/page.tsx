@@ -1,6 +1,9 @@
 import React from "react";
 import Head from "next/head";
 import Image from "next/image";
+import { supabase } from "@/lib/supabaseClient";
+
+export const dynamic = "force-dynamic";
 
 type Video = {
   id: string;
@@ -8,7 +11,9 @@ type Video = {
   youtube_url: string;
   visible: boolean;
   created_at: string;
+  order: number;
 };
+
 function extractYouTubeVideoID(url: string): string | null {
   const regex =
     /(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|embed|shorts|watch)(?:\?v=|\/))|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
@@ -17,11 +22,14 @@ function extractYouTubeVideoID(url: string): string | null {
 }
 
 const fetchVideos = async (): Promise<Video[]> => {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/api/videos`, {
-    cache: "no-store",
-  });
-  if (!res.ok) throw new Error("Failed to fetch videos");
-  return res.json();
+  const { data, error } = await supabase
+    .from("videos")
+    .select("id, title, youtube_url, visible, created_at, order")
+    .eq("visible", true)
+    .order("order", { ascending: true });
+
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Video[];
 };
 
 const Services = async () => {
@@ -104,13 +112,11 @@ const Services = async () => {
                     <p className="text-gray-600">No videos available at the moment.</p>
                   ) : (
                     videos.map(({ id, youtube_url }) => {
-                     
                       const videoId = extractYouTubeVideoID(youtube_url);
 
-if (!videoId) {
-  // Optionally skip or handle invalid IDs gracefully
-  return null;
-}
+                      if (!videoId) {
+                        return null;
+                      }
 
                       return (
                         <iframe
