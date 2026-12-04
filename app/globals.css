@@ -161,7 +161,13 @@ main {
 .gallery-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .gallery-container {
+    padding: 20px;
+  }
 }
 
 /* Custom animations */

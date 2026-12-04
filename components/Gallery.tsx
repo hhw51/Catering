@@ -2,7 +2,7 @@
 
 import type React from "react"
 import { useState, useEffect, useRef, useCallback } from "react"
-import { ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX, Maximize } from "lucide-react"
+import { ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX, Maximize, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface GalleryItem {
@@ -41,6 +41,7 @@ const BeautifulGallery: React.FC<BeautifulGalleryProps> = ({
   const [touchEnd, setTouchEnd] = useState<number | null>(null)
   const [isVideoPlaying, setIsVideoPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
+  const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null)
 
   const sliderRef = useRef<HTMLDivElement>(null)
   const videoRefs = useRef<Map<number, HTMLVideoElement>>(new Map())
@@ -112,6 +113,7 @@ const BeautifulGallery: React.FC<BeautifulGalleryProps> = ({
 
     const currentItem = items[currentIndex]
     const shouldAutoplay =
+      !lightboxItem &&
       isPlaying &&
       items.length > 1 &&
       (currentItem?.type === "image" || (currentItem?.type === "video" && !isVideoPlaying))
@@ -128,7 +130,18 @@ const BeautifulGallery: React.FC<BeautifulGalleryProps> = ({
         autoplayRef.current = null
       }
     }
-  }, [isPlaying, autoplaySpeed, currentIndex, items.length, items, isVideoPlaying])
+  }, [isPlaying, autoplaySpeed, currentIndex, items.length, items, isVideoPlaying, lightboxItem])
+
+  useEffect(() => {
+    if (!lightboxItem) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setLightboxItem(null)
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [lightboxItem])
 
   const nextSlide = useCallback(() => {
     if (items.length === 0) return
@@ -320,30 +333,47 @@ const BeautifulGallery: React.FC<BeautifulGalleryProps> = ({
 
               return (
                 <div key={item.id} className="w-full flex-shrink-0 relative">
-                  <div className="aspect-video relative overflow-hidden">
+                  <div
+                    className={`relative h-[400px] sm:h-[500px] md:h-[580px] lg:h-[640px] w-full overflow-hidden bg-neutral-950 ${
+                      item.type === "image" ? "cursor-pointer" : ""
+                    }`}
+                    onClick={() => {
+                      if (item.type === "image") {
+                        setLightboxItem(item)
+                      }
+                    }}
+                  >
                     {item.type === "image" ? (
-                      <img
-                        src={hasErrored ? "/placeholder.svg" : item.url || "/placeholder.svg"}
-                        alt={item.title}
-                        onLoad={() => {
-                          setLoadedItems((prev) => {
-                            const newSet = new Set(prev)
-                            newSet.add(index)
-                            return newSet
-                          })
-                        }}
-                        onError={() => {
-                          setErroredItems((prev) => {
-                            const newSet = new Set(prev)
-                            newSet.add(index)
-                            return newSet
-                          })
-                        }}
-                        className={`w-full h-full object-cover transition-opacity duration-500 ${
-                          isLoaded || hasErrored ? "opacity-100" : "opacity-0"
-                        }`}
-                        loading={Math.abs(index - currentIndex) <= 1 ? "eager" : "lazy"}
-                      />
+                      <>
+                        <img
+                          src={hasErrored ? "/placeholder.svg" : item.url || "/placeholder.svg"}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none"
+                        />
+                        <img
+                          src={hasErrored ? "/placeholder.svg" : item.url || "/placeholder.svg"}
+                          alt={item.title}
+                          onLoad={() => {
+                            setLoadedItems((prev) => {
+                              const newSet = new Set(prev)
+                              newSet.add(index)
+                              return newSet
+                            })
+                          }}
+                          onError={() => {
+                            setErroredItems((prev) => {
+                              const newSet = new Set(prev)
+                              newSet.add(index)
+                              return newSet
+                            })
+                          }}
+                          className={`relative z-10 w-full h-full object-contain transition-opacity duration-500 ${
+                            isLoaded || hasErrored ? "opacity-100" : "opacity-0"
+                          }`}
+                          loading={Math.abs(index - currentIndex) <= 1 ? "eager" : "lazy"}
+                        />
+                      </>
                     ) : (
                       <video
                         ref={(el) => {
@@ -354,7 +384,7 @@ const BeautifulGallery: React.FC<BeautifulGalleryProps> = ({
                           }
                         }}
                         src={item.url}
-                        className="w-full h-full object-cover"
+                        className="relative z-10 w-full h-full object-contain"
                         muted={isVideoMuted}
                         playsInline
                         preload={Math.abs(index - currentIndex) <= 1 ? "auto" : "none"}
@@ -363,17 +393,17 @@ const BeautifulGallery: React.FC<BeautifulGalleryProps> = ({
 
                     {/* Loading overlay */}
                     {!isLoaded && !hasErrored && item.type === "image" && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-rose-100 to-rose-200 dark:from-gray-800 dark:to-gray-900">
+                      <div className="absolute inset-0 z-20 flex items-center justify-center bg-gradient-to-br from-rose-100 to-rose-200 dark:from-gray-800 dark:to-gray-900">
                         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-rose-600"></div>
                       </div>
                     )}
 
                     {/* Gradient overlay for better text readability */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+                    <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
 
                     {/* Title overlay */}
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <h3 className="text-white text-xl md:text-2xl font-bold drop-shadow-lg">{item.title}</h3>
+                    <div className="absolute bottom-0 left-0 right-0 z-20 p-4 sm:p-6 pointer-events-none">
+                      <h3 className="text-white text-lg sm:text-xl md:text-2xl font-bold drop-shadow-lg">{item.title}</h3>
                     </div>
                   </div>
                 </div>
@@ -387,42 +417,59 @@ const BeautifulGallery: React.FC<BeautifulGalleryProps> = ({
               <Button
                 variant="ghost"
                 size="icon"
-                className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-white/20 opacity-0 group-hover:opacity-100 transition-all duration-300 h-12 w-12 rounded-full shadow-lg"
+                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 bg-black/30 sm:bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-white/20 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 h-9 w-9 sm:h-12 sm:w-12 rounded-full shadow-lg"
                 onClick={prevSlide}
+                aria-label="Previous slide"
               >
-                <ChevronLeft className="h-6 w-6" />
+                <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
               </Button>
 
               <Button
                 variant="ghost"
                 size="icon"
-                className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-white/20 opacity-0 group-hover:opacity-100 transition-all duration-300 h-12 w-12 rounded-full shadow-lg"
+                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 bg-black/30 sm:bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-white/20 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 h-9 w-9 sm:h-12 sm:w-12 rounded-full shadow-lg"
                 onClick={nextSlide}
+                aria-label="Next slide"
               >
-                <ChevronRight className="h-6 w-6" />
+                <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
               </Button>
             </>
           )}
 
           {/* Control Buttons */}
-          <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 flex gap-1.5 sm:gap-2 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">
             {/* Play/Pause Button */}
             <Button
               variant="ghost"
               size="icon"
-              className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-white/20 h-10 w-10 rounded-full"
+              className="bg-black/30 sm:bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-white/20 h-8 w-8 sm:h-10 sm:w-10 rounded-full"
               onClick={togglePlayPause}
+              aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
             >
               {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             </Button>
+
+            {/* Expand Image Button (only show for images) */}
+            {currentItem?.type === "image" && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="bg-black/30 sm:bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-white/20 h-8 w-8 sm:h-10 sm:w-10 rounded-full"
+                onClick={() => setLightboxItem(currentItem)}
+                aria-label="Expand image"
+              >
+                <Maximize className="h-4 w-4" />
+              </Button>
+            )}
 
             {/* Video Mute Button (only show for videos) */}
             {currentItem?.type === "video" && (
               <Button
                 variant="ghost"
                 size="icon"
-                className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-white/20 h-10 w-10 rounded-full"
+                className="bg-black/30 sm:bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-white/20 h-8 w-8 sm:h-10 sm:w-10 rounded-full"
                 onClick={toggleVideoMute}
+                aria-label={isVideoMuted ? "Unmute video" : "Mute video"}
               >
                 {isVideoMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
               </Button>
@@ -433,8 +480,9 @@ const BeautifulGallery: React.FC<BeautifulGalleryProps> = ({
               <Button
                 variant="ghost"
                 size="icon"
-                className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-white/20 h-10 w-10 rounded-full"
+                className="bg-black/30 sm:bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-white/20 h-8 w-8 sm:h-10 sm:w-10 rounded-full"
                 onClick={toggleFullscreen}
+                aria-label="Fullscreen video"
               >
                 <Maximize className="h-4 w-4" />
               </Button>
@@ -461,7 +509,7 @@ const BeautifulGallery: React.FC<BeautifulGalleryProps> = ({
 
         {/* Progress Bar */}
         {currentItem?.type === "video" && (
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/20">
+          <div className="absolute bottom-0 left-0 right-0 z-30 h-1 bg-white/20">
             <div
               className="h-full bg-rose-600 transition-all duration-100 ease-linear"
               style={{
@@ -471,6 +519,42 @@ const BeautifulGallery: React.FC<BeautifulGalleryProps> = ({
           </div>
         )}
       </div>
+
+      {/* Lightbox Modal */}
+      {lightboxItem && (
+        <div
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/90 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxItem.title}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setLightboxItem(null)
+            }
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxItem(null)}
+            aria-label="Close lightbox"
+            className="absolute top-4 right-4 z-50 rounded-full bg-white/15 p-2 text-white hover:bg-white/25 transition-colors"
+          >
+            <X className="h-6 w-6" />
+          </button>
+
+          <img
+            src={lightboxItem.url || "/placeholder.svg"}
+            alt={lightboxItem.title}
+            className="max-h-[90vh] max-w-[95vw] object-contain rounded-lg shadow-2xl"
+          />
+
+          {lightboxItem.title && (
+            <p className="mt-3 text-center text-white text-base sm:text-lg font-medium max-w-[90vw]">
+              {lightboxItem.title}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   )
 }

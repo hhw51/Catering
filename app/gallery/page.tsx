@@ -23,11 +23,11 @@ const GalleryPage = () => {
       </Head>
 
       <main id="main-content" className="py-12 bg-gray-50">
-        <div className="max-w-7xl lg:mt-32 mt-16 mx-auto px-6">
+        <div className="max-w-7xl lg:mt-32 mt-16 mx-auto px-3 sm:px-6">
           <div className="lg:flex lg:space-x-8">
 
             {/* Gallery Section */}
-            <div className="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <div className="bg-white p-4 sm:p-6 rounded-lg shadow-lg mb-8">
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Our Gallery</h2>
               <div className="mb-6">
                 
